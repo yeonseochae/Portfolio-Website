@@ -59,7 +59,7 @@ body {
 
   /* Left column (Work intro / project description) and the space after it.
      Used by both the Work page and project pages so they line up. */
-  --left-col: 240px;
+  --left-col: 280px;
   --left-gap: 48px;
 
   display: flex;
