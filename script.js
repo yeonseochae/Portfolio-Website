@@ -1,17 +1,35 @@
-// =============================
-// ELEMENT REFERENCES
-// =============================
+// =================================================================
+// YEONSEO CHAE — PORTFOLIO SCRIPT
+//
+// 1.  Element references
+// 2.  Videos
+// 3.  Page switching
+// 4.  Clicks (thumbnails, header, top bar)
+// 5.  Light / dark mode
+// 6.  Smooth scrolling + hide header on scroll
+// 7.  Image sliders
+// 8.  Wiggly text
+// 9.  Two images side by side
+// 10. Off-the-Clock gallery + pop-up (lightbox)
+// 11. Start on the Work page
+// =================================================================
 
+
+// =================================================================
+// 1. ELEMENT REFERENCES
+// =================================================================
+
+const layout = document.querySelector(".layout");
 const thirdColumn = document.querySelector(".column.third");
 const fourthColumn = document.querySelector(".column.fourth");
-const layout = document.querySelector(".layout");
 
 const thumbnailGrid = document.getElementById("thumbnails");
 const thumbnails = document.querySelectorAll(".thumb");
-const backButton = document.getElementById("back-to-thumbs");
-
 const playPage = document.getElementById("play");
 const aboutLanding = document.getElementById("about-landing");
+
+const projects = document.querySelectorAll(".column.fourth > .project");
+const descriptions = document.querySelectorAll(".column.third .description");
 
 const nameButton = document.querySelector(".myname");
 const workButton = document.querySelector(".work-btn");
@@ -19,13 +37,16 @@ const playButton = document.querySelector(".play-btn");
 const aboutButton = document.querySelector(".about-btn");
 const themeToggle = document.getElementById("toggle");
 
-const projects = document.querySelectorAll(".column.fourth > .project");
-const descriptions = document.querySelectorAll(".column.third .description");
+const backButton = document.getElementById("back-to-thumbs");
+const toTopButton = document.getElementById("to-top");
+
+// Everything that scrolls (columns, About page, and the whole page on phones)
+const scrollAreas = document.querySelectorAll(".column, .about-landing, .layout");
 
 
-// =============================
-// VIDEO CONTROLS
-// =============================
+// =================================================================
+// 2. VIDEOS
+// =================================================================
 
 function pauseAllVideos() {
   document.querySelectorAll("video").forEach(video => video.pause());
@@ -40,7 +61,6 @@ function playVideos(container) {
 
     video.muted = true;
     const playPromise = video.play();
-
     if (playPromise !== undefined) {
       playPromise.catch(error => {
         console.warn("Video could not autoplay:", video.currentSrc, error);
@@ -50,17 +70,27 @@ function playVideos(container) {
 }
 
 
-// =============================
-// PAGE SWITCHING
-// =============================
+// =================================================================
+// 3. PAGE SWITCHING
+// =================================================================
+
+// Scrolls every area back to the top and brings the header back
+function scrollAllToTop() {
+  if (layout) layout.scrollTop = 0;
+  if (thirdColumn) thirdColumn.scrollTop = 0;
+  if (fourthColumn) fourthColumn.scrollTop = 0;
+  if (aboutLanding) aboutLanding.scrollTop = 0;
+  document.body.classList.remove("header-hidden");
+}
 
 // page is one of: "work", "play", "about", "project"
 function setPage(page) {
   pauseAllVideos();
+
   // Forget which project was open (the sun goes back to its normal color)
   delete document.body.dataset.project;
-  // Hide everything first
 
+  // Hide everything first
   projects.forEach(project => project.classList.remove("active"));
   descriptions.forEach(description => description.classList.remove("active"));
   if (thumbnailGrid) thumbnailGrid.classList.remove("active");
@@ -70,6 +100,7 @@ function setPage(page) {
   // Page classes on <body> drive the layout in style.css
   document.body.classList.toggle("project-open", page === "project");
   document.body.classList.toggle("thumbs-open", page === "work" || page === "play");
+  document.body.classList.toggle("work-open", page === "work");
 
   // Header: the current page is black, the others gray.
   // A project counts as part of Work.
@@ -77,12 +108,7 @@ function setPage(page) {
   if (playButton) playButton.classList.toggle("active", page === "play");
   if (aboutButton) aboutButton.classList.toggle("active", page === "about");
 
-  // Reset scrolling and bring the header back
-  document.body.classList.remove("header-hidden");
-  if (fourthColumn) fourthColumn.scrollTop = 0;
-  if (thirdColumn) thirdColumn.scrollTop = 0;
-  if (aboutLanding) aboutLanding.scrollTop = 0;
-  if (layout) layout.scrollTop = 0;
+  scrollAllToTop();
 }
 
 function showThumbnails() {
@@ -111,10 +137,11 @@ function showProject(projectId) {
   }
 
   setPage("project");
+
   // Remember which project is open, so CSS can color the sun for it
   document.body.dataset.project = projectId;
-  selectedProject.classList.add("active");
 
+  selectedProject.classList.add("active");
   const selectedDescription = document.getElementById("desc-" + projectId);
   if (selectedDescription) selectedDescription.classList.add("active");
 
@@ -123,11 +150,11 @@ function showProject(projectId) {
 }
 
 
-// =============================
-// CLICK EVENTS
-// =============================
+// =================================================================
+// 4. CLICKS
+// =================================================================
 
-// Thumbnails (on Work and Play) open their project
+// Thumbnails open their project
 thumbnails.forEach(thumb => {
   thumb.addEventListener("click", () => showProject(thumb.dataset.project));
 
@@ -150,13 +177,14 @@ if (workButton) workButton.addEventListener("click", showThumbnails);
 if (playButton) playButton.addEventListener("click", showPlay);
 if (aboutButton) aboutButton.addEventListener("click", showAboutLanding);
 
-// "← All work" inside a project
+// Project top bar: "← All work" and the caret (jumps straight to the top)
 if (backButton) backButton.addEventListener("click", showThumbnails);
+if (toTopButton) toTopButton.addEventListener("click", scrollAllToTop);
 
 
-// =============================
-// LIGHT / DARK MODE
-// =============================
+// =================================================================
+// 5. LIGHT / DARK MODE
+// =================================================================
 
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
@@ -170,14 +198,20 @@ if (themeToggle) {
 }
 
 
-// =============================
-// SMOOTH SCROLLING
-// =============================
-// Mouse-wheel scrolling glides instead of jumping.
-// SMOOTH_EASE controls the speed: higher = snappier, lower = floatier.
-// 0.12 settles in a bit under half a second.
+// =================================================================
+// 6. SMOOTH SCROLLING + HIDE HEADER ON SCROLL
+// =================================================================
 
+// Mouse-wheel scrolling glides instead of jumping.
+// SMOOTH_EASE: higher = snappier, lower = floatier.
+// 0.12 settles in a bit under half a second.
 const SMOOTH_EASE = 0.12;
+
+// The header slides away when you scroll down.
+// It comes back when you reach the top, and on the Work page
+// also as soon as you scroll up.
+const HIDE_AFTER = 40; // pixels from the top before the header can hide
+const SHOW_ON_UP = 6;  // pixels of scrolling up that bring the header back (Work page)
 
 function addSmoothScroll(el) {
   let target = el.scrollTop;
@@ -225,51 +259,54 @@ function addSmoothScroll(el) {
     }
 
     target = Math.max(0, Math.min(max, target + delta));
-
     if (!frame) frame = requestAnimationFrame(step);
   }, { passive: false });
 }
 
-// Skip for people who've turned on "reduce motion" in their settings
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll(".column, .about-landing, .layout").forEach(addSmoothScroll);
-}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+scrollAreas.forEach(el => {
+  // Skip smooth scrolling for people who've turned on "reduce motion"
+  if (!reduceMotion) addSmoothScroll(el);
 
-// =============================
-// HIDE HEADER ON SCROLL
-// =============================
-// The header slides away once you scroll down a little,
-// and comes back when you scroll back to the top.
+  let lastTop = el.scrollTop;
 
-const HIDE_AFTER = 40; // pixels scrolled before the header hides
-const SHOW_BEFORE = 20; // header returns when this close to the top
-
-document.querySelectorAll(".column, .about-landing, .layout").forEach(el => {
   el.addEventListener("scroll", () => {
-    if (el.scrollTop > HIDE_AFTER) {
-      document.body.classList.add("header-hidden");
-    } else if (el.scrollTop < SHOW_BEFORE) {
+    const top = el.scrollTop;
+    const moved = top - lastTop;
+
+    // Only the Work page brings the header back when scrolling up
+    const onWorkPage = thumbnailGrid && thumbnailGrid.classList.contains("active");
+    const scrollingUp = moved < -SHOW_ON_UP;
+
+    if (top <= HIDE_AFTER || (onWorkPage && scrollingUp)) {
+      // Near the top (any page), or scrolling up on the Work page: show the header
       document.body.classList.remove("header-hidden");
+    } else if (moved > 0) {
+      // Scrolling down: hide it
+      document.body.classList.add("header-hidden");
     }
+
+    // Only remember the position once it has moved enough to count,
+    // so slow scrolling up still adds up
+    if (Math.abs(moved) > SHOW_ON_UP || top <= HIDE_AFTER) lastTop = top;
   }, { passive: true });
 });
 
 
-// =============================
-// IMAGE SLIDERS
-// =============================
-// Any <div class="slider"> on the page gets working arrows
-// and swipe on phones. The loop is seamless: after the last
-// image it slides forward to the first (no rewinding through
-// all the images), and the same backwards.
+// =================================================================
+// 7. IMAGE SLIDERS
+// =================================================================
+// Every .slider (in projects) and .thumb-slider (in thumbnails) gets
+// working arrows and swipe on phones. The loop is seamless: after the
+// last image it slides forward to the first, and the same backwards.
 
 document.querySelectorAll(".slider, .thumb-slider").forEach(slider => {
   const track = slider.querySelector(".slider-track");
   const win = slider.querySelector(".slider-window");
   const prevBtn = slider.querySelector(".slider-prev");
   const nextBtn = slider.querySelector(".slider-next");
-  const counter = slider.querySelector(".slider-count");
+  const isThumb = slider.classList.contains("thumb-slider");
 
   const realSlides = Array.from(track.children);
   const count = realSlides.length;
@@ -289,11 +326,10 @@ document.querySelectorAll(".slider, .thumb-slider").forEach(slider => {
   let pos = count > 1 ? 1 : 0; // position in allSlides (1 = first real image)
   let moving = false;
 
-  // The frame takes the height of the image showing, so shorter
-  // images don't leave an empty gap underneath
+  // The frame takes the height of the image showing, so shorter images
+  // don't leave a gap underneath. Thumbnails keep their fixed shape.
   function fitHeight() {
-    // Thumbnail sliders keep the fixed thumbnail shape instead
-    if (slider.classList.contains("thumb-slider")) return;
+    if (isThumb) return;
     const h = allSlides[pos].offsetHeight;
     win.style.height = h > 0 ? h + "px" : "";
   }
@@ -304,10 +340,6 @@ document.querySelectorAll(".slider, .thumb-slider").forEach(slider => {
     if (!animate) {
       track.offsetHeight; // apply the jump instantly
       track.style.transition = "";
-    }
-    if (counter) {
-      const real = ((pos - 1) % count + count) % count;
-      counter.textContent = (real + 1) + " / " + count;
     }
     fitHeight();
   }
@@ -327,8 +359,7 @@ document.querySelectorAll(".slider, .thumb-slider").forEach(slider => {
     moving = false;
   });
 
-  // Re-fit when images finish loading, the window resizes,
-  // or the project becomes visible
+  // Re-fit when images load, the window resizes, or the project opens
   const watcher = new ResizeObserver(fitHeight);
   Array.from(allSlides).forEach(slide => watcher.observe(slide));
 
@@ -350,26 +381,12 @@ document.querySelectorAll(".slider, .thumb-slider").forEach(slider => {
   show(false);
 });
 
-// =============================
-// BACK TO TOP (caret button)
-// =============================
-// Jumps straight to the top of the project, no scrolling animation.
 
-const toTopButton = document.getElementById("to-top");
-
-if (toTopButton) {
-  toTopButton.addEventListener("click", () => {
-    if (fourthColumn) fourthColumn.scrollTop = 0;
-    if (thirdColumn) thirdColumn.scrollTop = 0;
-    if (layout) layout.scrollTop = 0; // phones
-    document.body.classList.remove("header-hidden");
-  });
-}
-// =============================
-// WIGGLY TEXT ON HOVER
-// =============================
-// Splits any .wiggle-text paragraph into single letters and gives each
-// one its own random wiggle. WIGGLE_AMOUNT: higher = wilder.
+// =================================================================
+// 8. WIGGLY TEXT ON HOVER
+// =================================================================
+// Splits any .wiggle-text into single letters, each with its own
+// random wiggle. WIGGLE_AMOUNT: higher = wilder.
 
 const WIGGLE_AMOUNT = 1;
 
@@ -407,12 +424,13 @@ document.querySelectorAll(".wiggle-text").forEach(el => {
     if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
   });
 });
-// =============================
-// TWO IMAGES SIDE BY SIDE: SAME HEIGHT, FULL WIDTH
-// =============================
-// Each image in a .project-row.two-col gets a width that matches its
-// shape (wider images get more room), so both end up the same height
-// and together they fill the whole row.
+
+
+// =================================================================
+// 9. TWO IMAGES SIDE BY SIDE: SAME HEIGHT, FULL WIDTH
+// =================================================================
+// Each image in a .project-row.two-col gets a share of the width
+// that matches its shape, so both end up the same height.
 
 document.querySelectorAll(".project-row.two-col img").forEach(img => {
   function balance() {
@@ -423,29 +441,19 @@ document.querySelectorAll(".project-row.two-col img").forEach(img => {
   if (img.complete) balance();
   img.addEventListener("load", balance);
 });
-// =============================
-// OFF-THE-CLOCK GALLERY
-// =============================
-// Tells the CSS each image's shape (width ÷ height), so horizontal
-// and vertical images share one height within each row.
 
-document.querySelectorAll(".play-gallery img").forEach(img => {
-  function setShape() {
-    if (img.naturalWidth && img.naturalHeight) {
-      img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight);
-    }
-  }
-  if (img.complete) setShape();
-  img.addEventListener("load", setShape);
-});
-// =============================
-// IMAGE POP-UP (lightbox)
-// =============================
-// Click a gallery image to see it large, with its title above.
-// Arrows (or the keyboard's left/right keys, or a swipe on phones)
-// move to the previous/next image in the same gallery.
-// Click outside the image, or press Esc, to go back.
 
+// =================================================================
+// 10. OFF-THE-CLOCK GALLERY + POP-UP (LIGHTBOX)
+// =================================================================
+// Each gallery image tells the CSS its shape (width ÷ height), so
+// horizontal and vertical images share one height within a row.
+//
+// Clicking an image opens it large, with its data-title above.
+// Arrows, the keyboard's left/right keys, or a swipe on phones move
+// through the same gallery. Click outside the image or press Esc to close.
+
+// Build the pop-up
 const lightbox = document.createElement("div");
 lightbox.className = "lightbox";
 lightbox.setAttribute("role", "dialog");
@@ -485,10 +493,9 @@ function showLightboxImage(index) {
   const count = lightboxImages.length;
   lightboxIndex = (index + count) % count; // loops around
   const img = lightboxImages[lightboxIndex];
+
   lightboxImg.src = img.currentSrc || img.src;
   lightboxImg.alt = img.alt;
-
-  // Title comes from the image's data-title in the HTML
   lightboxTitle.textContent = img.dataset.title || "";
 
   // Hide the arrows if the gallery has only one image
@@ -507,7 +514,16 @@ function closeLightbox() {
   lightbox.classList.remove("open");
 }
 
+// Gallery images: set their shape and open the pop-up on click
 document.querySelectorAll(".play-gallery img").forEach(img => {
+  function setShape() {
+    if (img.naturalWidth && img.naturalHeight) {
+      img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight);
+    }
+  }
+  if (img.complete) setShape();
+  img.addEventListener("load", setShape);
+
   img.addEventListener("click", () => openLightbox(img));
 });
 
@@ -535,8 +551,10 @@ lightbox.addEventListener("touchend", e => {
   if (Math.abs(dx) > 40) showLightboxImage(lightboxIndex + (dx < 0 ? 1 : -1));
   lightboxStartX = null;
 });
-// =============================
-// INITIAL STATE
-// =============================
+
+
+// =================================================================
+// 11. START ON THE WORK PAGE
+// =================================================================
 
 showThumbnails();

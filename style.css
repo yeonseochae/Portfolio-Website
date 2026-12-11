@@ -1,6 +1,27 @@
-/* ================================
-   FONTS
-================================ */
+/* =================================================================
+   YEONSEO CHAE — PORTFOLIO STYLES
+
+   1.  Fonts
+   2.  Global
+   3.  Header (name, sun, toggle, nav)
+   4.  Layout (columns)
+   5.  Project description column (left on project pages)
+   6.  Work page (intro + thumbnails)
+   7.  Thumbnail slider (From (baby) to Art Student)
+   8.  Project pages (top bar, images, text)
+   9.  Image sliders inside projects
+   10. Off-the-Clock page (gallery + pop-up)
+   11. About page
+   12. Wiggly text
+   13. Light / dark mode, cursors
+   14. Medium screens (900px and below)
+   15. Phones (600px and below)
+================================================================= */
+
+
+/* =================================================================
+   1. FONTS
+================================================================= */
 
 @font-face {
   font-family: "MyFont";
@@ -8,18 +29,14 @@
 }
 
 @font-face {
-  font-family: "MyFont2";
-  src: url("fonts/ABC Monument-Grotesk/ABCMonumentGrotesk-Bold-Trial.otf") format("opentype");
-}
-
-@font-face {
   font-family: "MyFont4";
   src: url("fonts/ABC Monument-Grotesk/ABCMonumentGrotesk-Medium-Trial.otf") format("opentype");
 }
 
-/* ================================
-   GLOBAL
-================================ */
+
+/* =================================================================
+   2. GLOBAL
+================================================================= */
 
 * {
   box-sizing: border-box;
@@ -37,20 +54,18 @@ body {
   --header-h: 56px;
   --page-side: 24px;
 
+  /* Text size for the whole site on computers (phones use their own sizes) */
+  --text-size: 13px;
+
+  /* Left column (Work intro / project description) and the space after it.
+     Used by both the Work page and project pages so they line up. */
+  --left-col: 240px;
+  --left-gap: 48px;
+
   display: flex;
   flex-direction: column;
   overflow: hidden;
   font-family: "MyFont", sans-serif;
-}
-
-.light-mode {
-  background-color: white;
-  color: black;
-}
-
-.dark-mode {
-  background-color: black;
-  color: white;
 }
 
 button {
@@ -62,11 +77,23 @@ p {
   margin-top: 0;
 }
 
-/* ================================
-   HEADER
-================================ */
+/* Screen readers read the normal sentence (used by the wiggly name) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* =================================================================
+   3. HEADER
+================================================================= */
 
 .site-header {
+  position: relative;
   flex: 0 0 var(--header-h);
   display: flex;
   align-items: center;
@@ -75,8 +102,7 @@ p {
   padding: 0 var(--page-side);
 }
 
-/* Scrolled down: the header slides up out of view
-   and the page takes over its space.
+/* Scrolled down: the header slides up out of view.
    The transition is only here, so hiding is animated
    but reappearing is instant. */
 body.header-hidden .site-header {
@@ -92,42 +118,71 @@ body.header-hidden .site-header {
   gap: 10px;
 }
 
-/* Smaller gif (was 45px) */
-.corner-gif {
-  display: block;
-  width: 28px;
-  height: auto;
-}
-
-/* Smaller name (was 21px) */
 .myname {
   padding: 0;
   border: none;
   background: none;
   font-family: "MyFont4", sans-serif;
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 19px;
 }
 
-/* ================================
-   LIGHT / DARK MODE TOGGLE
-================================ */
+/* ---------- Sun icon (top middle) ---------- */
+
+.header-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 15.5px; /* change to resize the sun */
+  width: auto;
+  color: currentColor;
+  pointer-events: none;
+  transition: color 0s ease;
+}
+
+/* Sun color per project (change the hex codes to your own colors) */
+body[data-project="proj4"] .header-sun { color: #7dca91; } /* Helsinki Airport */
+body[data-project="proj9"] .header-sun { color: #2c5bd9; } /* The A to Z Toolkit */
+body[data-project="proj1"] .header-sun { color: #d3caae; } /* From (baby) to Art Student */
+body[data-project="proj8"] .header-sun { color: #3b3f8f; } /* Journey to Space */
+
+/* MPAA Rating (proj6): sun cycles through 5 colors */
+@keyframes sun-five-colors {
+  0%   { color: #62b35f; } /* color 1 */
+  20%  { color: #537fbc; } /* color 2 */
+  40%  { color: #f7cc46; } /* color 3 */
+  60%  { color: #e4823b; } /* color 4 */
+  80%  { color: #da4533; } /* color 5 */
+  100% { color: #62b35f; } /* back to color 1 */
+}
+
+body[data-project="proj6"] .header-sun {
+  animation: sun-five-colors 3s step-end infinite;
+}
+
+/* ---------- Light / dark toggle ---------- */
 
 .theme-toggle {
   position: relative;
-  width: 32px;
-  height: 18px;
+  flex-shrink: 0;
+  width: 26px;
+  height: 17px;
   padding: 0;
-  border: 2px solid currentColor;
+  border: 1.6px solid currentColor;
   border-radius: 999px;
   background: transparent;
-  flex-shrink: 0;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .toggle-knob {
@@ -147,10 +202,7 @@ body.dark-mode .toggle-knob {
   left: calc(100% - 13px);
 }
 
-.theme-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
+/* ---------- Nav buttons (Work, Off-the-Clock, About) ---------- */
 
 .nav-btn {
   --nav-gray: #b3b3b3;
@@ -160,7 +212,7 @@ body.dark-mode .toggle-knob {
   background: none;
   color: var(--nav-gray);
   font-family: "MyFont", sans-serif;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1;
   transition: color 0.3s ease, -webkit-text-stroke 0.35s ease;
 }
@@ -180,9 +232,10 @@ body.dark-mode .nav-btn:hover {
   color: white;
 }
 
-/* ================================
-   COLUMNS
-================================ */
+
+/* =================================================================
+   4. LAYOUT (COLUMNS)
+================================================================= */
 
 .layout {
   flex: 1;
@@ -193,7 +246,6 @@ body.dark-mode .nav-btn:hover {
 .column {
   height: 100%;
   min-width: 0;
-  padding: 2rem;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -202,7 +254,7 @@ body.dark-mode .nav-btn:hover {
   display: none;
 }
 
-/* Description column (right) */
+/* Description column */
 .third {
   flex: 2.8;
   order: 4;
@@ -213,12 +265,49 @@ body.dark-mode .nav-btn:hover {
 .fourth {
   flex: 8.2;
   order: 3;
+  max-width: 100%;
+  overflow-x: hidden;
   padding: 16px 12px 16px var(--page-side);
 }
 
-/* ================================
-   DESCRIPTIONS
-================================ */
+/* Work and Off-the-Clock: no description column,
+   so the thumbnails span the full width */
+body.thumbs-open .column.third {
+  display: none;
+}
+
+body.thumbs-open .column.fourth {
+  flex: 1 1 100%;
+  padding-right: var(--page-side);
+}
+
+/* Project pages: description left, images right.
+   The description column is as wide as the Work page intro column,
+   and the images start where the project titles start. */
+@media (min-width: 601px) {
+  body.project-open .column.third {
+    order: 2;
+    flex: 0 0 calc(var(--page-side) + var(--left-col) + var(--left-gap));
+    padding: 16px var(--left-gap) 16px var(--page-side);
+  }
+
+  body.project-open .column.fourth {
+    order: 3;
+    flex: 1 1 0;
+    padding-left: 0;
+    padding-right: var(--page-side);
+  }
+}
+
+
+/* =================================================================
+   5. PROJECT DESCRIPTION COLUMN
+   Title, Context / Challenge / Scope labels, and text.
+================================================================= */
+
+.column.third {
+  --desc-size: var(--text-size); /* project title and text */
+}
 
 .column.third .description {
   display: none;
@@ -228,20 +317,70 @@ body.dark-mode .nav-btn:hover {
   display: block;
 }
 
+/* Project title */
 .column.third h2 {
-  margin-bottom: 7px;
-  font-family: "MyFont", sans-serif;
-  font-size: 12px;
-  line-height: 24px;
+  font-family: "MyFont4", sans-serif;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 1.25;
 }
 
+/* Text */
 .column.third p {
   margin-top: 0;
-  margin-bottom: 20px;
-  font-size: 19px;
-  line-height: 24px;
+  font-size: var(--desc-size);
+  line-height: 1.35;
 }
 
+/* Gray, underlined labels (Context, Challenge, Scope) */
+.column.third .desc-label {
+  margin: 12px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: var(--text-size);
+  font-weight: normal;
+  line-height: 1.35;
+  opacity: 0.55; /* same gray as the rest of the portfolio */
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Every line under a label (including all the Scope lines):
+   no extra space between them */
+.column.third .desc-label ~ p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Small gap between a label and its first line */
+.column.third .desc-label + p {
+  margin-top: 3px;
+}
+
+/* Keywords (gray, plain text separated by commas) */
+.project-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 4px 0 14px;
+  opacity: 0.55;
+}
+
+.project-keywords span {
+  font-family: "MyFont", sans-serif;
+}
+
+.column.third .project-keywords span {
+  font-size: var(--text-size);
+  line-height: 1.35;
+}
+
+.project-keywords span:not(:last-child)::after {
+  content: ",\00a0";
+}
+
+/* Images and videos in the description */
 .column.third img {
   display: block;
   max-width: 100%;
@@ -254,8 +393,7 @@ body.dark-mode .nav-btn:hover {
   width: 100%;
   max-width: 100%;
   height: auto;
-  margin: 0 auto 15px;
-  margin-top: 15px;
+  margin: 15px auto;
   object-fit: contain;
 }
 
@@ -263,39 +401,18 @@ body.dark-mode .nav-btn:hover {
   height: 80px;
 }
 
-/* ================================
-   PROJECT KEYWORDS
-================================ */
 
-.project-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 7px 0;
-}
-
-.project-keywords span {
-  padding: 5px 10px;
-  border-radius: 20px;
-  background-color: rgb(31, 31, 31);
-  color: white;
-  font-family: "MyFont", sans-serif;
-  font-size: 15px;
-}
-
-body.dark-mode .project-keywords span {
-  background-color: white;
-  color: black;
-}
-
-/* ================================
-   THUMBNAIL GRID (landing screen)
-================================ */
+/* =================================================================
+   6. WORK PAGE (INTRO + THUMBNAILS)
+================================================================= */
 
 .thumbnail-grid {
+  --thumb-ratio: 3 / 2; /* thumbnail shape, e.g. 1 / 1 or 4 / 3 */
+
   display: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 16px;
+  /* Intro text column (fixed width) | projects */
+  grid-template-columns: var(--left-col) minmax(0, 1fr); /* intro column | projects */
+  gap: var(--left-gap); /* space between the intro and the project titles */
   padding-bottom: 40px;
 }
 
@@ -303,19 +420,29 @@ body.dark-mode .project-keywords span {
   display: grid;
 }
 
-/* Intro text above the Work thumbnails.
-   Sits in the first column only, so it's exactly as wide
-   as the left thumbnails; the right side of its row stays empty. */
+/* Intro text: far-left column, stays in place while the projects scroll */
 .column.fourth .work-intro {
-  grid-column: 1;
-  max-width: 500px; /* line length; lower = narrower */
-  margin: 8px 0 12px;
-  font-size: 15px; /* same as the header */
+  position: sticky;
+  top: 0;
+  align-self: start;
+  margin: 0;
+  font-size: var(--text-size);
   line-height: 1.35;
 }
 
+/* The projects, one per row */
+.thumb-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+/* Each project: info on the left, image on the right */
 .thumb {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* info | image (raise 2fr for a bigger image) */
+  gap: 24px; /* space between the project titles and the image */
+  align-items: start;
   width: 100%;
   padding: 0;
   border: none;
@@ -328,37 +455,6 @@ body.dark-mode .project-keywords span {
 .thumb:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
-}
-
-/* All thumbnails share one size and shape.
-   Change --thumb-ratio to try another shape, e.g. 1 / 1 or 4 / 3 */
-.thumbnail-grid,
-.play-grid {
-  --thumb-ratio: 3 / 2;
-}
-
-/* ================================
-   PLAY PAGE
-================================ */
-
-.play-page {
-  display: none;
-}
-
-.play-page.active {
-  display: block;
-}
-
-.play-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 16px;
-  padding-bottom: 40px;
-}
-
-.play-empty {
-  font-size: 17px;
-  color: #8a8a8a;
 }
 
 .thumb-media {
@@ -382,813 +478,72 @@ body.dark-mode .thumb-media {
   transition: transform 0.5s ease;
 }
 
-/* On the thumbnail screen the description column is hidden,
-   so the grid spans both the image and description columns */
-body.thumbs-open .column.third {
-  display: none;
-}
-
-/* On Work and Play the grid spans the full width */
-body.thumbs-open .column.fourth {
-  flex: 1 1 100%;
-  padding-right: var(--page-side);
-}
-
 .thumb:hover .thumb-media img,
 .thumb:hover .thumb-media video {
   transform: scale(1.03);
 }
 
-/* Keeps the first thumbnail on the next row, below the intro */
-.thumbnail-grid .work-intro + .thumb {
+/* Info to the left of the image: title and year at the top,
+   categories at the bottom (lined up with the bottom of the image) */
+.thumb-info {
+  grid-row: 1;
   grid-column: 1;
-}
-
-.thumb-title {
-  display: block;
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.2;
-  transition: -webkit-text-stroke 0.35s ease;
-}
-
-.thumb:hover .thumb-title {
-  -webkit-text-stroke: 0.5px;
-}
-
-/* ================================
-   BACK TO THUMBNAILS BUTTON
-================================ */
-
-.back-button {
-  display: none;
-  position: sticky;
-  top: -16px;
-  z-index: 20;
-  width: 100%;
-  margin: -16px 0 12px;
-  padding: 16px 0 10px;
-  border: none;
-  background: inherit;
-  color: inherit;
-  font-family: "MyFont", sans-serif;
-  font-size: 17px;
-  text-align: left;
-  transition: -webkit-text-stroke 0.35s ease;
-}
-
-.back-button:hover {
-  -webkit-text-stroke: 0.7px;
-}
-
-body.project-open .back-button {
-  display: block;
-}
-
-.light-mode .back-button {
-  background-color: white;
-}
-
-.dark-mode .back-button {
-  background-color: black;
-}
-
-/* ================================
-   PROJECT VISIBILITY
-================================ */
-
-.column.fourth > .project {
-  display: none;
-}
-
-.column.fourth > .project.active {
-  display: block;
-}
-
-/* ================================
-   PROJECT IMAGES AND VIDEOS
-================================ */
-
-.column.fourth {
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-.column.fourth .project {
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-.column.fourth .project img,
-.column.fourth .project video {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto 20px;
-  object-fit: contain;
-}
-
-.column.fourth .project-video {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 20px;
-}
-
-#proj5 .project-video2 {
-  width: 100px;
-  max-width: 50%;
-  height: auto;
-  margin: 0 auto;
-}
-
-#proj7 img {
-  width: 100%;
-  max-width: 470px;
-  height: auto;
-}
-
-.project-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-.project-row img {
-  width: calc((100% - 30px) / 4);
-  max-width: calc((100% - 30px) / 4);
-  height: auto;
-  object-fit: cover;
-}
-
-.project-row.two-col img {
-  width: calc((100% - 10px) / 2);
-  max-width: calc((100% - 10px) / 2);
-}
-
-.column.fourth h2 {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  margin: 0 0 8px;
-  background: transparent;
-  font-family: "MyFont", sans-serif;
-  font-size: 20px;
-}
-
-.column.fourth p {
-  font-size: 15px;
-}
-
-#HELlogo {
-  width: 100%;
-  margin: 25px 0 20px;
-}
-
-#HELsigns,
-#doors {
-  margin-bottom: 20px;
-}
-
-/* ================================
-   ABOUT LANDING PAGE
-================================ */
-
-.about-landing {
-  /* Follows light / dark mode */
-  --landing-bg: white;
-  --landing-text: black;
-
-  /* Covers the page area below the header */
-  position: fixed;
-  top: var(--header-h);
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1000;
-
-  display: none;
-  grid-template-columns: 8.2fr 2.8fr;
-  gap: 40px;
-  padding: 16px var(--page-side) 40px;
-  margin: 0;
-
-  overflow-y: auto;
-  background-color: var(--landing-bg);
-  color: var(--landing-text);
-}
-
-/* About page moves up too when the header hides */
-body.header-hidden .about-landing {
-  top: 0;
-  transition: top 0.35s ease;
-}
-
-.about-landing.active {
-  display: grid;
-}
-
-.landing-column {
-  min-width: 0;
-}
-
-.landing-middle {
-  max-width: 500px;
-}
-
-body.dark-mode .about-landing {
-  --landing-bg: black;
-  --landing-text: white;
-}
-
-.landing-middle > p {
-  margin-top: 0;
-}
-
-.about-landing .landing-middle p {
-  font-size: 21px;
-}
-
-.landing-intro {
-  margin-top: 0;
-  margin-bottom: 40px;
-}
-
-.landing-info {
-  margin-bottom: 32px;
-}
-
-.landing-info h2 {
-  margin: 0 0 10px;
-  font-size: 22px;
-}
-
-.landing-info p {
-  margin: 0 0 2px;
-  font-size: 16px;
-  line-height: 1.2;
-}
-
-/* Section title boxes */
-
-.boxed-title {
-  display: inline-block;
-  padding: 4px 5px;
-  border: 2.6px solid var(--landing-text);
-  font-family: "MyFont", sans-serif;
-  font-size: 21px;
-  line-height: 1.1;
-}
-
-/* Contact links */
-
-.landing-contact {
+  align-self: stretch; /* as tall as the image */
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.contact-link {
-  display: inline-block;
-  padding: 4px 5px;
-  border: 2.6px solid var(--landing-text);
-  color: var(--landing-text);
-  font-family: "MyFont", sans-serif;
-  font-size: 21px;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: color 0.25s ease,
-              background-color 0.25s ease,
-              border-color 0.25s ease;
-}
-
-.contact-link:hover {
-  color: var(--landing-bg);
-  background-color: var(--landing-text);
-}
-
-/* ================================
-   LAUNCH SITE (Happy Meal project)
-================================ */
-
-.launch-site {
-  display: block;
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  overflow: hidden;
-}
-
-.launch-site .project-video {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  margin: 0;
-  object-fit: contain;
-}
-
-.launch-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.3);
-  color: white;
-  font-family: "MyFont4", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-.launch-site:hover .launch-overlay {
-  opacity: 1;
-}
-
-.launch-link {
-  position: relative;
-  color: rgb(31, 31, 31);
-  font-family: "MyFont4", sans-serif;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-body.dark-mode .launch-link {
-  color: white;
-}
-
-.launch-link::after {
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: currentColor;
-  content: "";
-  transition: width 0.3s;
-}
-
-.launch-link:hover::after {
-  width: 100%;
-}
-
-/* ================================
-   LIGHT AND DARK MODES
-================================ */
-
-.light-mode .column {
-  background-color: white;
-  color: black;
-}
-
-.dark-mode .column {
-  background-color: black;
-  color: white;
-}
-
-/* ================================
-   CURSORS
-================================ */
-
-html,
-body,
-body *,
-body *::before,
-body *::after {
-  cursor: auto;
-}
-
-a,
-button,
-.corner-gif,
-.thumb,
-.thumb * {
-  cursor: pointer;
-}
-
-/* ================================
-   RESPONSIVE LAYOUT
-================================ */
-
-@media (max-width: 900px) {
-  .third {
-    flex: 1;
-    padding-right: 12px;
-  }
-
-  .fourth {
-    flex: 2;
-  }
-
-  .about-landing .landing-middle p {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 600px) {
-  body {
-    --header-h: 48px;
-    --page-side: 14px;
-  }
-
-  .corner-gif {
-    width: 22px;
-  }
-
-  .myname,
-  .nav-btn {
-    font-size: 13px;
-  }
-
-  .site-nav {
-    gap: 14px;
-  }
-
-  .third {
-    display: none;
-  }
-
-  .fourth {
-    flex: 1;
-    padding: 12px var(--page-side);
-  }
-
-  /* Phones: the column is too narrow for two, so stack them */
-  .thumbnail-grid,
-  .play-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .back-button {
-    top: -12px;
-    margin-top: -12px;
-    padding-top: 12px;
-    font-size: 15px;
-  }
-
-  .thumb-title {
-    font-size: 12px;
-  }
-
-  .column.fourth .work-intro {
-    margin: 4px 0 4px;
-    font-size: 13px; /* same as the header on phones */
-  }
-
-  .about-landing {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 12px var(--page-side) 30px;
-  }
-
-  .about-landing .landing-middle p {
-    font-size: 17px;
-  }
-
-  .landing-intro,
-  .landing-info {
-    margin-bottom: 25px;
-  }
-
-  .project-row img {
-    width: calc((100% - 10px) / 2);
-    max-width: calc((100% - 10px) / 2);
-  }
-}
-/* ================================
-   ABOUT PAGE: ONE FONT SIZE
-   Keep this at the very end of the file
-   so it overrides the sizes above.
-================================ */
-
-.about-landing,
-.about-landing .landing-middle p,
-.about-landing .landing-info h2,
-.about-landing .landing-info p,
-.about-landing .boxed-title,
-.about-landing .contact-link {
-  font-size: 15px;
-}
-
-/* ================================
-   ABOUT PAGE: UNDERLINES INSTEAD OF BOXES
-   Keep this at the very end of the file.
-================================ */
-
-.about-landing .boxed-title,
-.about-landing .contact-link {
-  padding: 0;
-  border: none;
-  background: none;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-}
-
-/* Links fade a little on hover instead of filling in */
-.about-landing .contact-link:hover {
-  color: var(--landing-text);
-  background: none;
-  opacity: 0.55;
-}
-
-.about-landing .contact-link {
-  transition: opacity 0.25s ease;
-}
-
-/* Contact links sit a little closer together without boxes */
-.about-landing .landing-contact {
-  gap: 4px;
-}
-/* About bio lines up with the Work page intro (keep at the very end) */
-.about-landing .landing-intro {
-  margin-top: 8px;
+  font-size: 13px;
   line-height: 1.35;
-  max-width: min(500px, calc((100vw - 2 * var(--page-side) - 16px) / 2));
 }
 
-@media (max-width: 600px) {
-  .about-landing .landing-intro {
-    margin-top: 4px;
-    max-width: none;
-  }
+.thumb-title-group,
+.thumb-categories {
+  display: flex;
+  flex-direction: column;
 }
-/* About page: section titles in gray (same as hovered links) */
-.about-landing .boxed-title {
-  opacity: 0.55;
-}
-/* Thumbnail titles in the Medium weight */
+
+/* Title: Medium weight, normal (dark) color */
 .thumb-title {
   font-family: "MyFont4", sans-serif;
 }
-/* Project page: description left, images right */
-@media (min-width: 601px) {
-  body.project-open .column.third {
-    order: 2;
-    padding: 16px 17px 16px var(--page-side);
-  }
 
-  body.project-open .column.fourth {
-    order: 3;
-    padding-left: 12px;
-    padding-right: var(--page-side);
-  }
-}
-/* A to Z book spread fills the image column */
-.column.fourth .project img[src$="bookspread-blue.gif"] {
-  width: 100%;
-}
-
-/* Description column text size: change 15px to resize it all */
-.column.third {
-  --desc-size: 17px;
-}
-
-.column.third h2,
-.column.third p,
-.column.third .launch-link,
-.column.third .project-keywords span {
-  font-size: var(--desc-size);
-  line-height: 1.35;
-}
-
-/* Keywords as plain text, separated by commas */
-.project-keywords {
-  gap: 0;
-  margin: 4px 0 14px;
-}
-
-.project-keywords span,
-body.dark-mode .project-keywords span {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  color: inherit;
-}
-
-.project-keywords span:not(:last-child)::after {
-  content: ",\00a0";
-}
-/* Project title size (separate from the description text) */
-.column.third h2 {
-  font-size: 19px;
-  line-height: 1.25;
-}
-/* Project keywords in gray (same as the About page section titles) */
-.project-keywords {
-  opacity: 0.55;
-}
-.column.third .project-keywords span {
-  font-size: 15.5px;
-}
-/* Sun icon (top middle of the header) */
-.site-header {
-  position: relative;
-}
-
-.header-sun {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  height: 15.5px;  /* change to resize the sun */
-  width: auto;
-  color: currentColor; /* the sun's color */
-  pointer-events: none;
-}
-
-@media (max-width: 600px) {
-  .header-sun {
-    display: none;
-  }
-}
-/* bookspread1.png: smaller and centered in the image column */
-.column.fourth .project img[src$="bookspread1.png"] {
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-.column.fourth .project img[src$="bookspread2.png"] {
-  max-width: 90%;
-  margin-left: auto;
-  margin-right: auto;
-}
-.column.fourth .project img[src$="single bs2.png"] {
-  max-width: 85%;
-  margin-left: auto;
-  margin-right: auto;
-}
-.column.fourth .project img[src$="book-physical.png"] {
-  max-width: 70%;
-  margin-left: auto;
-  margin-right: auto;
-}
-.column.fourth .project img[src$="tvapplication.png"] {
-  max-width: 88%;
-  margin-left: auto;
-  margin-right: auto;
-}
-.column.fourth .project img[src$="twtoys.png"] {
-  max-width: 90%;
-  margin-left: auto;
-  margin-right: auto;
-}
-.column.fourth .project img[src$="HELlogo.png"] {
-  max-width: 75%;
-  margin-left: auto;
-  margin-right: auto;
-}
-/* ================================
-   IMAGE SLIDER (arrows to move between images)
-================================ */
-
-.slider {
-  margin: 0 0 20px;
-}
-
-.slider-window {
-  overflow: hidden;
-  transition: height 0.4s ease;
-}
-
-.slider-track {
-  display: flex;
-  align-items: flex-start;
-  transition: transform 0.45s ease;
-}
-
-.slider-track > * {
-  flex: 0 0 100%;
-  min-width: 0;
-}
-
-.column.fourth .project .slider-track img,
-.column.fourth .project .slider-track video {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-.slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-}
-
-.slider-btn {
-  padding: 0 4px;
-  border: none;
-  background: none;
-  font-size: 20px;
-  line-height: 1;
-  transition: opacity 0.25s ease;
-}
-
-.slider-btn:hover {
+/* Year and categories: gray */
+.thumb-year,
+.thumb-categories {
   opacity: 0.55;
 }
 
-.slider-count {
-  font-size: 15px;
-  opacity: 0.55;
+/* MPAA thumbnail: whole 16:9 video, dark bars filling the rest */
+.thumb[data-project="proj6"] .thumb-media {
+  background-color: #111111;
 }
 
-/* ================================
-   SLIDER ADJUSTMENTS
-   - smaller, centered slider
-   - no page number
-   - larger arrows sitting on top of the image
-================================ */
-
-.slider {
-  --slider-width: 75%; /* change to resize the slider */
-  position: relative;
-  max-width: var(--slider-width);
-  margin: 0 auto 20px;
+.thumb[data-project="proj6"] .thumb-media video {
+  object-fit: contain;
 }
 
-/* Hide the "1 / 3" page number */
-.slider-count {
-  display: none;
+/* From (baby) to Art Student thumbnail: background color */
+.thumb[data-project="proj1"] .thumb-media {
+  background-color: #111111; /* change this to your color */
 }
 
-/* Arrows sit on the image, at the left and right edges */
-.slider-controls {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0 14px;
-  pointer-events: none;
-}
 
-.slider-btn {
-  font-size: 30px; /* arrow size */
-  color: white;
-  mix-blend-mode: difference; /* stays visible on light and dark images */
-  pointer-events: auto;
-}
-
-@media (max-width: 600px) {
-  .slider {
-    --slider-width: 100%;
-  }
-}
-
-/* Arrows just outside the slider, to its left and right */
-.slider-controls {
-  left: -48px;
-  right: -48px;
-  padding: 0;
-}
-
-.slider-btn {
-  color: inherit;
-  mix-blend-mode: normal;
-}
-
-/* Phones: no room beside the slider, so the arrows sit on the image */
-@media (max-width: 600px) {
-  .slider-controls {
-    left: 0;
-    right: 0;
-    padding: 0 10px;
-  }
-
-  .slider-btn {
-    color: white;
-    mix-blend-mode: difference;
-  }
-}
-
-/* ================================
-   THUMBNAIL IMAGE SLIDER
-   (From (baby) to Art Student thumbnail)
-================================ */
+/* =================================================================
+   7. THUMBNAIL SLIDER (From (baby) to Art Student)
+================================================================= */
 
 .thumb-slider {
+  --thumb-slide-space: 8%; /* space around each image */
   position: relative;
 }
 
 .thumb-slider .slider-window,
 .thumb-slider .slider-track {
   height: 100%;
+}
+
+.thumb-slider .slider-track img {
+  object-fit: contain;
+  padding: var(--thumb-slide-space);
 }
 
 /* Arrows sit on the image, at the left and right edges */
@@ -1221,10 +576,6 @@ body.dark-mode .project-keywords span {
   opacity: 1;
 }
 
-.thumb-slider .slider-btn:hover {
-  opacity: 0.6;
-}
-
 /* Touch screens have no hover, so show the arrows all the time */
 @media (hover: none) {
   .thumb-slider .slider-btn {
@@ -1232,7 +583,7 @@ body.dark-mode .project-keywords span {
   }
 }
 
-/* Hover zoom: zoom the whole slider frame, not each image,
+/* Hover zoom: zoom the whole frame, not each image,
    so the next image doesn't peek in at the edge */
 .thumb:hover .thumb-slider img {
   transform: none;
@@ -1245,246 +596,31 @@ body.dark-mode .project-keywords span {
 .thumb:hover .thumb-slider .slider-window {
   transform: scale(1.03);
 }
-/* Thumbnail slider: smaller images with space around them */
-.thumb-slider {
-  --thumb-slide-space: 8%;
+
+/* Space between the year and the first category */
+.thumb-categories {
+  margin-top: 8px; /* change this number for more or less space */
+}
+/* =================================================================
+   8. PROJECT PAGES
+================================================================= */
+
+.column.fourth > .project {
+  display: none;
 }
 
-.thumb-slider .slider-track img {
-  object-fit: contain;
-  padding: var(--thumb-slide-space);
-}
-/* MPAA thumbnail: show the whole 16:9 video, with black bars filling the rest */
-.thumb[data-project="proj6"] .thumb-media,
-body.dark-mode .thumb[data-project="proj6"] .thumb-media {
-  background-color: #111111;
+.column.fourth > .project.active {
+  display: block;
 }
 
-.thumb[data-project="proj6"] .thumb-media video {
-  object-fit: contain;
-}
-/* Smaller gap between the two toy images */
-.column.fourth .project img[src$="twandtoyw-version2.gif"] {
-  margin-bottom: 0px;
-}
-.column.fourth .project img[src$="twtoys.png"] {
-  margin-bottom: 40px;
-}
-/* Full-width slider (Helsinki banners): arrows sit on the image */
-.slider.slider-full {
-  --slider-width: 100%;
-}
-
-.slider-full .slider-controls {
-  left: 0;
-  right: 0;
-  padding: 0 14px;
-}
-
-.slider-full .slider-btn {
-  color: white;
-  mix-blend-mode: normal;
-}
-/* From (baby) to Art Student thumbnail: background color */
-.thumb[data-project="proj1"] .thumb-media,
-body.dark-mode .thumb[data-project="proj1"] .thumb-media {
-  background-color: #111111; /* change this to your color */
-}
-/* Sun color per project (change the hex codes to your own colors) */
-.header-sun {
-  transition: color 0s ease;
-}
-
-body[data-project="proj4"] .header-sun { color: #7dca91; } /* Helsinki Airport */
-body[data-project="proj9"] .header-sun { color: #2c5bd9; } /* The A to Z Toolkit */
-body[data-project="proj1"] .header-sun { color: #d3caae; } /* From (baby) to Art Student */
-body[data-project="proj2"] .header-sun { color: #8b5a2b; } /* Doors */
-body[data-project="proj8"] .header-sun { color: #3b3f8f; } /* Journey to Space */
-body[data-project="proj3"] .header-sun { color: #ea5037; } /* Happy Meal Archive */
-body[data-project="proj7"] .header-sun { color: #ff48b0; } /* Riso Animations */
-
-/* MPAA Rating (proj6): sun cycles through 5 colors */
-@keyframes sun-five-colors {
-  0%   { color: #62b35f; } /* color 1 */
-  20%  { color: #537fbc; } /* color 2 */
-  40%  { color: #f7cc46; } /* color 3 */
-  60%  { color: #e4823b; } /* color 4 */
-  80%  { color: #da4533; } /* color 5 */
-  100% { color: #62b35f; } /* back to color 1 */
-}
-
-body[data-project="proj6"] .header-sun {
-  animation: sun-five-colors 3s step-end infinite;
-}
-/* Two images side by side in one row (always, even if other
-   image rules try to make them full width) */
-.column.fourth .project .project-row.two-col {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.column.fourth .project .project-row.two-col > img {
-  flex: 1 1 0;
+.column.fourth .project {
   min-width: 0;
-  width: auto !important;
-  max-width: none !important;
-  height: auto;
-  margin: 0 !important;
-}
-/* Text inside project pages: narrower lines */
-.column.fourth .project p {
-  max-width: 50%; /* 3/5 of the image column */
-  margin-left: auto;
-  opacity: .55;
-  font-size: 14px;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
-/* Small headings in project pages sit close to the text below */
-.column.fourth .project p.section-title {
-  margin-bottom: 4px;
-}
+/* ---------- Top bar: "← All work" left, caret right ---------- */
 
-/* Phones: the column is already narrow, so use the full width */
-@media (max-width: 600px) {
-  .column.fourth .project p {
-    max-width: 100%;
-    font-size: 12px;
-  }
-}
-
-/* ================================
-   SUN ON SMALLER SCREENS
-   Below 800px wide the header is too tight to center the sun,
-   so it sits in the free space between your name and the buttons.
-================================ */
-@media (max-width: 800px) {
-  .header-sun {
-    display: block;
-    position: static;
-    transform: none;
-    flex-shrink: 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .header-sun {
-    height: 12px; /* change to resize the sun on phones */
-  }
-
-  /* Keep the name and buttons on one line each */
-  .myname,
-  .nav-btn {
-    white-space: nowrap;
-  }
-
-  .site-header {
-    gap: 10px;
-  }
-}
-
-/* Very small phones (like the original iPhone SE): tighter spacing */
-@media (max-width: 370px) {
-  .site-header {
-    gap: 8px;
-  }
-
-  .site-nav {
-    gap: 9px;
-  }
-
-  .myname,
-  .nav-btn {
-    font-size: 12px;
-  }
-}
-/* Phones: project description on top, then the images */
-@media (max-width: 600px) {
-  .layout {
-    flex-direction: column;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-
-  .layout::-webkit-scrollbar {
-    display: none;
-  }
-
-  .layout > .column {
-    flex: none;
-    height: auto;
-    overflow: visible;
-  }
-
-  body.project-open .column.third {
-    display: block;
-    order: 1;
-    padding: 12px var(--page-side) 0;
-  }
-
-  body.project-open .column.fourth {
-    order: 2;
-  }
-}
-/* Phones: smaller project title, keywords and description */
-@media (max-width: 600px) {
-  .column.third h2 {
-    font-size: 13px; /* project title */
-    font-family: "MyFont4";
-  }
-
-  .column.third p,
-  .column.third .launch-link {
-    font-size: 13px; /* description */
-  }
-
-  .column.third .project-keywords span {
-    font-size: 12px; /* keywords */
-  }
-}
-/* Phones: hide GIFs in the project description only */
-@media (max-width: 600px) {
-  .column.third img[src$=".gif"] {
-    display: none !important;
-  }
-}
-/* Phones: "All work" button above the project title */
-@media (max-width: 600px) {
-  body.project-open .column.fourth {
-    display: contents;
-  }
-
-  /* Each piece keeps its full height, so the page scrolls as one */
-  body.project-open .back-button,
-  body.project-open .column.third,
-  body.project-open .column.fourth > .project.active {
-    flex: none;
-  }
-
-  /* 1. "All work" button at the very top (stays pinned while scrolling) */
-  body.project-open .back-button {
-    order: 0;
-    top: 0;
-    margin: 0;
-    padding: 12px var(--page-side) 8px;
-  }
-
-  /* 2. Title, keywords and description */
-  body.project-open .column.third {
-    order: 1;
-    padding-top: 4px;
-  }
-
-  /* 3. Project images */
-  body.project-open .column.fourth > .project.active {
-    order: 2;
-    min-width: 0;
-    padding: 12px var(--page-side);
-  }
-}
-/* Top bar on project pages: "All work" left, caret (back to top) right */
 .project-topbar {
   display: none;
   position: sticky;
@@ -1508,13 +644,18 @@ body.project-open .project-topbar {
   background-color: black;
 }
 
-body.project-open .project-topbar .back-button {
-  display: block;
-  position: static;
-  width: auto;
-  margin: 0;
+.back-button {
   padding: 0;
+  border: none;
   background: none;
+  font-family: "MyFont", sans-serif;
+  font-size: 15px;
+  text-align: left;
+  transition: -webkit-text-stroke 0.5s ease;
+}
+
+.back-button:hover {
+  -webkit-text-stroke: 0.7px;
 }
 
 .to-top-button {
@@ -1528,7 +669,7 @@ body.project-open .project-topbar .back-button {
 
 .to-top-button svg {
   display: block;
-  width: 16px; /* caret size */
+  width: 14px; /* caret size */
   height: auto;
 }
 
@@ -1536,113 +677,203 @@ body.project-open .project-topbar .back-button {
   opacity: 0.55;
 }
 
-/* Phones: the bar sits above the project title */
-@media (max-width: 600px) {
-  body.project-open .project-topbar {
-    order: 0;
-    flex: none;
-    top: 0;
-    margin: 0;
-    padding: 12px var(--page-side) 8px;
-  }
+/* ---------- Images and videos: all fill the full column width ---------- */
 
-  .to-top-button svg {
-    width: 14px;
-  }
-}
-/* Wiggly text on hover (add class="wiggle-text" to any paragraph) */
-.wiggle-word {
-  display: inline-block;
-  white-space: nowrap; /* words never break in the middle */
+.column.fourth .project img,
+.column.fourth .project video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  object-fit: contain;
 }
 
-.wiggle-letter {
-  display: inline-block;
+.column.fourth .project-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  object-fit: contain;
 }
 
-.wiggle-text:hover .wiggle-letter {
-  animation: letter-wiggle var(--t) ease-in-out var(--d) infinite alternate;
+#proj5 .project-video2 {
+  width: 100px;
+  max-width: 50%;
+  height: auto;
+  margin: 0 auto;
 }
 
-@keyframes letter-wiggle {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate(var(--x), var(--y)) rotate(var(--r));
-  }
+/* Two images side by side, same height, filling the row
+   (script.js sets each image's share of the width) */
+.column.fourth .project .project-row.two-col {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-/* Screen readers read the normal sentence, not letter by letter */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+.column.fourth .project .project-row.two-col > img {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
+/* The two toy images: no gap between them, extra space after */
+.column.fourth .project img[src$="twandtoyw-version2.gif"] {
+  margin-bottom: 0;
+}
+
+.column.fourth .project img[src$="twtoys.png"] {
+  margin-bottom: 40px;
+}
+
+#HELlogo {
+  margin: 25px 0 20px;
+}
+
+/* ---------- Text in project pages ---------- */
+
+/* Headings in the image column (Off-the-Clock and About use these) */
+.column.fourth h2 {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 0 8px;
+  background: transparent;
+  font-family: "MyFont", sans-serif;
+  font-size: var(--text-size);
+}
+
+.column.fourth p {
+  font-size: var(--text-size);
+}
+
+/* Gray text with narrower lines, pushed to the right */
+.column.fourth .project p {
+  max-width: 50%;
+  margin-left: auto;
+  opacity: 0.55;
+  font-size: var(--text-size);
+}
+
+/* Small headings sit close to the text below */
+.column.fourth .project p.section-title {
+  margin-bottom: 4px;
+}
+
+
+/* =================================================================
+   9. IMAGE SLIDERS INSIDE PROJECTS
+================================================================= */
+
+.slider {
+  --slider-width: 100%; /* full column width */
+  position: relative;
+  max-width: var(--slider-width);
+  margin: 0 auto 20px;
+}
+
+.slider-window {
   overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  transition: height 0.4s ease;
 }
 
-/* No wiggling for people who've turned on "reduce motion" */
-@media (prefers-reduced-motion: reduce) {
-  .wiggle-text:hover .wiggle-letter {
-    animation: none;
-  }
+.slider-track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.45s ease;
 }
-/* ================================
-   DESCRIPTION SECTIONS (Context, Challenge, Role)
-   Gray labels, normal-colored text underneath.
-================================ */
 
-.column.third .desc-label {
-  margin: 12px 0 0px;
-  font-size: 15px;      /* same as the keywords */
-  font-weight: normal;
-  line-height: 1.35;
-  opacity: 0.55;          /* same gray as the rest of the portfolio */
+.slider-track > * {
+  flex: 0 0 100%;
+  min-width: 0;
 }
-.column.third .desc-label {
-  padding: 0;
+
+.column.fourth .project .slider-track img,
+.column.fourth .project .slider-track video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+/* Arrows sit on the image, at the left and right edges */
+.slider-controls {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.slider-btn {
+  padding: 0 4px;
   border: none;
   background: none;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-}
-.column.third .desc-label + p {
-  margin-top: 3px;
-  margin-bottom: 0;       /* label and text stay together */
-}
-
-@media (max-width: 600px) {
-  .column.third .desc-label {
-    margin-top: 14px;
-    font-size: 12px;      /* same as the keywords on phones */
-  }
-}
-/* Text under Context / Challenge / Role */
-.column.third .desc-label + p {
-  font-size: 16px; /* change this number */
+  font-size: 30px; /* arrow size */
+  line-height: 1;
+  color: white;
+  mix-blend-mode: difference; /* visible on light and dark images */
+  pointer-events: auto;
+  transition: opacity 0.25s ease;
 }
 
-/* Phones */
-@media (max-width: 600px) {
-  .column.third .desc-label + p {
-    font-size: 13px;
-  }
-}
-/* Thumbnail captions: title on the left, year on the right */
-.thumb-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+.slider-btn:hover {
+  opacity: 0.55;
 }
 
-.thumb-year {
-  flex-shrink: 0; /* the year never wraps or squeezes */
+/* Full-width slider (Helsinki banners): white arrows on the image */
+.slider.slider-full {
+  --slider-width: 100%;
 }
-/* Off-the-Clock gallery: rows about 1/5 of the screen tall */
+
+.slider-full .slider-controls {
+  left: 0;
+  right: 0;
+  padding: 0 14px;
+}
+
+.slider-full .slider-btn {
+  color: white;
+  mix-blend-mode: normal;
+}
+
+
+/* =================================================================
+   10. OFF-THE-CLOCK PAGE
+================================================================= */
+
+.play-page {
+  display: none;
+}
+
+.play-page.active {
+  display: block;
+}
+
+/* Section headings ("Illustrations", "Prints/Risograph") */
+.column.fourth .play-heading {
+  position: static;
+  margin: 8px 0 5px;
+  font-family: "MyFont", sans-serif;
+  font-size: var(--text-size);
+  font-weight: normal;
+}
+
+/* Gallery: rows about 1/5 of the screen tall */
 .play-gallery {
   --row-height: 20vh; /* change to make rows taller or shorter */
   display: flex;
@@ -1667,31 +898,11 @@ body.project-open .project-topbar .back-button {
   flex-grow: 999;
 }
 
-@media (max-width: 600px) {
-  .play-gallery {
-    --row-height: 14vh;
-    gap: 6px;
-  }
-}
-/* Off-the-Clock section headings (e.g. "Illustrations") */
-.column.fourth .play-heading {
-  position: static;
-  margin: 8px 0 5px;
-  font-family: "MyFont", sans-serif; /* same Medium font as your thumbnail titles */
-  font-size: 15px;
-  font-weight: normal;
-}
-
-@media (max-width: 600px) {
-  .column.fourth .play-heading {
-    margin: 4px 0 8px;
-    font-size: 12px;
-  }
-}
-/* Image pop-up (lightbox) for the Off-the-Clock gallery */
 .column.fourth .play-gallery img {
   cursor: zoom-in;
 }
+
+/* ---------- Image pop-up (lightbox) ---------- */
 
 .lightbox {
   position: fixed;
@@ -1713,7 +924,7 @@ body.project-open .project-topbar .back-button {
   visibility: visible;
 }
 
-/* Image + title, sized down inside the pop-up */
+/* Image + title */
 .lightbox-figure {
   --lightbox-size: 80; /* % of the screen the image can take up */
   display: flex;
@@ -1734,7 +945,7 @@ body.project-open .project-topbar .back-button {
   margin: 0;
   color: white;
   font-family: "MyFont", sans-serif;
-  font-size: 17px;
+  font-size: var(--text-size);
   line-height: 1.3;
   text-align: center;
 }
@@ -1752,7 +963,6 @@ body.project-open .project-topbar .back-button {
   object-fit: contain;
 }
 
-/* Arrows: same style as the image sliders, in white */
 .lightbox-btn {
   position: absolute;
   top: 50%;
@@ -1779,13 +989,379 @@ body.project-open .project-topbar .back-button {
   right: 20px;
 }
 
-@media (max-width: 600px) {
-  .lightbox {
-    padding: 16px 48px;
+
+/* =================================================================
+   11. ABOUT PAGE
+================================================================= */
+
+.about-landing {
+  /* Follows light / dark mode */
+  --landing-bg: white;
+  --landing-text: black;
+
+  /* Covers the page area below the header */
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+
+  display: none;
+  grid-template-columns: 8.2fr 2.8fr;
+  gap: 40px;
+  margin: 0;
+  padding: 16px var(--page-side) 40px;
+
+  overflow-y: auto;
+  background-color: var(--landing-bg);
+  color: var(--landing-text);
+  font-size: var(--text-size);
+}
+
+.about-landing.active {
+  display: grid;
+}
+
+body.dark-mode .about-landing {
+  --landing-bg: black;
+  --landing-text: white;
+}
+
+/* Moves up too when the header hides */
+body.header-hidden .about-landing {
+  top: 0;
+  transition: top 0.35s ease;
+}
+
+.landing-column {
+  min-width: 0;
+}
+
+.landing-middle {
+  max-width: 500px;
+}
+
+/* Bio: lines up with the Work page intro */
+.about-landing .landing-intro {
+  max-width: min(500px, calc((100vw - 2 * var(--page-side) - 16px) / 2));
+  margin-top: 8px;
+  margin-bottom: 40px;
+  line-height: 1.35;
+}
+
+.landing-info {
+  margin-bottom: 32px;
+}
+
+.about-landing .landing-info h2 {
+  font-size: var(--text-size);
+}
+
+.landing-info p {
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+/* Section titles (Services, Education): gray and underlined */
+.about-landing .boxed-title {
+  display: inline-block;
+  font-family: "MyFont", sans-serif;
+  font-size: var(--text-size);
+  line-height: 1.1;
+  opacity: 0.55;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Contact links */
+.landing-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.about-landing .contact-link {
+  display: inline-block;
+  color: var(--landing-text);
+  font-family: "MyFont", sans-serif;
+  font-size: var(--text-size);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: opacity 0.25s ease;
+}
+
+.about-landing .contact-link:hover {
+  opacity: 0.55;
+}
+
+
+/* =================================================================
+   12. WIGGLY TEXT ON HOVER (add class="wiggle-text")
+================================================================= */
+
+.wiggle-word {
+  display: inline-block;
+  white-space: nowrap; /* words never break in the middle */
+}
+
+.wiggle-letter {
+  display: inline-block;
+}
+
+.wiggle-text:hover .wiggle-letter {
+  animation: letter-wiggle var(--t) ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes letter-wiggle {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+}
+
+/* No wiggling for people who've turned on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .wiggle-text:hover .wiggle-letter {
+    animation: none;
+  }
+}
+
+
+/* =================================================================
+   13. LIGHT / DARK MODE, CURSORS
+================================================================= */
+
+.light-mode,
+.light-mode .column {
+  background-color: white;
+  color: black;
+}
+
+.dark-mode,
+.dark-mode .column {
+  background-color: black;
+  color: white;
+}
+
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  cursor: auto;
+}
+
+a,
+button,
+.thumb,
+.thumb * {
+  cursor: pointer;
+}
+
+
+/* =================================================================
+   14. MEDIUM SCREENS (900px and below)
+================================================================= */
+
+@media (max-width: 900px) {
+  .third {
+    flex: 1;
+    padding-right: 12px;
   }
 
-  .lightbox-btn {
-    font-size: 24px;
+  .fourth {
+    flex: 2;
+  }
+}
+
+/* Below 800px the header is too tight to center the sun,
+   so it sits between your name and the buttons */
+@media (max-width: 800px) {
+  .header-sun {
+    display: block;
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+  }
+}
+
+
+/* =================================================================
+   15. PHONES (600px and below)
+================================================================= */
+
+@media (max-width: 600px) {
+
+  /* ---------- Header ---------- */
+
+  body {
+    --header-h: 48px;
+    --page-side: 14px;
+  }
+
+  .site-header {
+    gap: 10px;
+  }
+
+  .myname,
+  .nav-btn {
+    font-size: 13px;
+    white-space: nowrap; /* keep each on one line */
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  .header-sun {
+    height: 12px; /* sun size on phones */
+  }
+
+  /* ---------- Layout: the page scrolls as one column ---------- */
+
+  .layout {
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .layout::-webkit-scrollbar {
+    display: none;
+  }
+
+  .layout > .column {
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .third {
+    display: none;
+  }
+
+  .fourth {
+    padding: 12px var(--page-side);
+  }
+
+  /* ---------- Project page order: top bar, description, images ---------- */
+
+  body.project-open .column.fourth {
+    display: contents;
+  }
+
+  /* 1. "← All work" and caret, pinned at the top */
+  body.project-open .project-topbar {
+    order: 0;
+    flex: none;
+    top: 0;
+    margin: 0;
+    padding: 12px var(--page-side) 8px;
+  }
+
+  .to-top-button svg {
+    width: 14px;
+  }
+
+  /* 2. Title, labels and description */
+  body.project-open .column.third {
+    display: block;
+    order: 1;
+    flex: none;
+    padding: 4px var(--page-side) 0;
+  }
+
+  /* 3. Project images */
+  body.project-open .column.fourth > .project.active {
+    order: 2;
+    flex: none;
+    min-width: 0;
+    padding: 12px var(--page-side);
+  }
+
+  /* ---------- Description column ---------- */
+
+  .column.third {
+    --desc-size: 13px; /* title and text size on phones */
+  }
+
+  .column.third h2 {
+    font-family: "MyFont4", sans-serif;
+  }
+
+  .column.third .desc-label {
+    margin-top: 14px;
+    font-size: 12px;
+  }
+
+  .column.third .project-keywords span {
+    font-size: 12px;
+  }
+
+  /* Hide GIFs in the description (images column keeps them) */
+  .column.third img[src$=".gif"] {
+    display: none;
+  }
+
+  /* ---------- Work page ---------- */
+
+  /* One column: intro, then each project (image on top, info under) */
+  .thumbnail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .thumb-list {
+    gap: 20px;
+  }
+
+  .column.fourth .work-intro {
+    position: static; /* scrolls normally on phones */
+    margin: 4px 0;
+    font-size: 13px; /* same as the header on phones */
+  }
+
+  .thumb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .thumb-info {
+    grid-row: 2; /* under the image on phones */
+    font-size: 11px;
+  }
+
+  /* ---------- Project pages ---------- */
+
+  .column.fourth .project p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .slider-controls {
+    padding: 0 10px;
+  }
+
+  /* ---------- Off-the-Clock ---------- */
+
+  .column.fourth .play-heading {
+    margin: 4px 0 8px;
+    font-size: 12px;
+  }
+
+  .play-gallery {
+    --row-height: 14vh;
+    gap: 6px;
+  }
+
+  .lightbox {
+    padding: 16px 48px;
   }
 
   .lightbox-figure {
@@ -1796,6 +1372,10 @@ body.project-open .project-topbar .back-button {
     font-size: 13px;
   }
 
+  .lightbox-btn {
+    font-size: 24px;
+  }
+
   .lightbox-prev {
     left: 6px;
   }
@@ -1803,9 +1383,126 @@ body.project-open .project-topbar .back-button {
   .lightbox-next {
     right: 6px;
   }
+
+  /* ---------- About ---------- */
+
+  .about-landing {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px var(--page-side) 30px;
+  }
+
+  .about-landing p.landing-intro {
+    max-width: none;
+    margin-top: 4px;
+    margin-bottom: 25px;
+    font-size: 13px; /* same as the Work page intro on phones */
+  }
+
+  .landing-info {
+    margin-bottom: 25px;
+  }
 }
-/* Lists under a description label (e.g. Scope): lines sit tight together,
-   only the last line keeps space below it */
-.column.third .desc-label ~ p:has(+ p) {
-  margin-bottom: 0;
+
+/* Very small phones (like the original iPhone SE): tighter spacing */
+@media (max-width: 370px) {
+  .site-header {
+    gap: 8px;
+  }
+
+  .site-nav {
+    gap: 9px;
+  }
+
+  .myname,
+  .nav-btn {
+    font-size: 12px;
+  }
+}
+/* Work page: when the header hides, your name stays in place
+   (above the intro column); only the sun, toggle and buttons fade away */
+@media (min-width: 601px) {
+  body.work-open.header-hidden .site-header {
+    margin-top: 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.work-open.header-hidden .header-sun,
+  body.work-open.header-hidden .site-nav {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+}
+/* About page: three columns that line up with the Work page.
+   1. bio (same width as the Work intro)
+   2. Services + Education (starts where the project titles start)
+   3. Email / LinkedIn (starts where the project images start) */
+@media (min-width: 601px) {
+  .about-landing {
+    grid-template-columns:
+      var(--left-col)      /* 1. bio */
+      var(--left-gap)      /*    space */
+      minmax(0, 1fr)       /* 2. services + education */
+      24px                 /*    space (same as between titles and images) */
+      minmax(0, 2fr);      /* 3. contact */
+    gap: 0;
+  }
+
+  .about-landing .landing-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .about-landing .landing-middle {
+    grid-column: 5;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .about-landing .landing-right {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .about-landing p.landing-intro {
+    max-width: none;
+    margin-top: 0;
+  }
+}
+/* Work page: Email / LinkedIn under the intro (same style as the About page) */
+.work-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 16px; /* space between the intro and the links */
+}
+
+.work-contact .contact-link {
+  color: inherit;
+  font-size: var(--text-size);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: opacity 0.25s ease;
+}
+
+.work-contact .contact-link:hover {
+  opacity: 0.55;
+}
+
+/* The intro and the links stay in place together while scrolling */
+@media (min-width: 601px) {
+  .work-left {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+
+  .work-left .work-intro {
+    position: static;
+  }
 }

@@ -9,11 +9,14 @@
 
 <body class="light-mode">
 
-  <!-- HEADER -->
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
   <header class="site-header">
     <div class="header-left">
       <button class="myname wiggle-text" type="button">Yeonseo Chae</button>
     </div>
+
     <svg class="header-sun" viewBox="0 0 156.28 76.26" aria-hidden="true" focusable="false">
       <path fill="currentColor" d="M115.78,66.56c-.51-2.16-1.2-4.26-2.07-6.26l31.09-16.62-4.55-9.71-31.42,18.23c-1.99-2.51-4.3-4.75-6.87-6.67l22.64-29.58-7.33-6.14-23.22,31.17c-3.62-1.51-7.54-2.43-11.63-2.71l1.970-37.17-10.7-1.09,2.35,38.32c-3.69.38-7.22,1.3-10.51,2.68L37.83,7.33l-7.63,3.77,29.14,33.23c-3.77,2.51-7.03,5.7-9.65,9.39L13.47,31.1l-3.98,7.37,37.48,19.71c-1.34,2.59-2.36,5.35-3.06,8.25l-43.91,1.31v8.52l49.66-1.14h63.63l42.99,1.14v-7.63l-40.51-2.08Z"/>
     </svg>
@@ -29,182 +32,403 @@
     </nav>
   </header>
 
-  <!-- PAGE CONTENT -->
+
+  <!-- =========================================================
+       PAGE CONTENT
+  ========================================================== -->
   <main class="layout">
 
-  <!-- PROJECT DESCRIPTIONS
-       (hidden on the landing screen; a description appears
-       when a thumbnail is clicked) -->
-  <div class="column third">
+    <!-- =======================================================
+         PROJECT DESCRIPTIONS
+         Hidden on Work / Off-the-Clock / About. The matching
+         description (id="desc-" + project id) shows when a
+         project is open.
+    ======================================================== -->
+    <div class="column third">
 
-    <div class="description" id="desc-proj9">
-      <h2>The A to Z Toolkit</h2>
+      <!-- The A to Z Toolkit -->
+      <div class="description" id="desc-proj9">
+        <h2>The A to Z Toolkit</h2>
 
-      <div class="project-keywords">
-        <span>Art Direction</span>
-        <span>Book Design</span>
-        <span>Film</span>
+        <div class="project-keywords">
+          <span>Art Direction</span>
+          <span>Book Design</span>
+          <span>Film</span>
+        </div>
+
+        <h3 class="desc-label">Context</h3>
+        <p>
+          As I wrapped up four years at art school, I wanted to reflect on what I’d learned.
+          In art school there’s rarely one right answer, and that idea led to The A to Z Toolkit,
+          which reframes tools as open-ended materials rather than objects limited to their original functions
+        </p>
+
+        <img src="images/riso/AtoZ-Toolkit.gif" alt="A to Z Toolkit animation" style="margin-top: 20px;">
+
+        <h3 class="desc-label">Challenge</h3>
+        <p>
+          Art students often treat tools as markers of professionalism and doubt whether they’re using
+          them “correctly.” The challenge was to show that a tool’s meaning and use come from personal
+          interpretation and experimentation, and to encourage students and anyone interested in creative
+          practice to feel confident defining both their own process and outcome
+        </p>
+
+        <img src="images/AtoZ/props.gif" alt="A to Z Toolkit objects">
+
+        <h3 class="desc-label">Scope</h3>
+        <p>Art Direction</p>
+        <p>Book Design</p>
+        <p>Film</p>
+        <p>AI Direction</p>
+
+        <div class="scroll-spacer"></div>
       </div>
 
-      <h3 class="desc-label">Context</h3>
-      <p>
-        As I wrapped up four years at art school, I wanted to reflect on what I’d learned.
-        In art school there’s rarely one right answer, and that idea led to The A to Z Toolkit,
-        which reframes tools as open-ended materials rather than objects limited to their original functions
-      </p>
+      <!-- From (baby) to Art Student -->
+      <div class="description" id="desc-proj1">
+        <h2>From (baby) to Art Student</h2>
 
-      <img src="images/riso/AtoZ-Toolkit.gif" alt="A to Z Toolkit animation" style="margin-top: 20px;">
+        <div class="project-keywords">
+          <span>Book Design</span>
+          <span>Storytelling</span>
+        </div>
 
-      <h3 class="desc-label">Challenge</h3>
-      <p>
-        Art students often treat tools as markers of professionalism and doubt whether they’re using
-        them “correctly.” The challenge was to show that a tool’s meaning and use come from personal
-        interpretation and experimentation, and to encourage students and anyone interested in creative
-        practice to feel confident defining both their own process and outcome
-      </p>
+        <h3 class="desc-label">Context</h3>
+        <p>
+          A book that traces my journey from childhood to becoming a senior art student in New York.
+          Through personal narratives, I reflect on how my family, upbringing and key life events
+          have shaped my creative identity, creating a self-portrait of the experiences that continue
+          to influence how I think, work and grow as an artist
+        </p>
 
-      <img src="images/AtoZ/props.gif" alt="A to Z Toolkit objects">
+        <h3 class="desc-label">Challenge</h3>
+        <p>
+          The project began with 256 images that describe me. As I collected them,
+          they began to fall into four themes: memory, childhood, family, and art and design.
+          The challenge was curating and sequencing this large collection into a cohesive visual narrative.
+        </p>
 
-      <h3 class="desc-label">Scope</h3>
-      <p>Art Direction</p>
-      <p>Book Design</p>
-      <p>Film</p>
-      <p>AI Direction</p>
+        <h3 class="desc-label">Scope</h3>
+        <p>Editorial Design</p>
+        <p>Image Curation &amp; Sequencing</p>
 
-      <div class="scroll-spacer"></div>
-    </div>
-
-    <div class="description" id="desc-proj1">
-      <h2>From (baby) to Art Student</h2>
-
-      <div class="project-keywords">
-        <span>Book Design</span>
-        <span>Storytelling</span>
+        <img src="images/256/copycat.png" alt="From baby to Art Student book" style="width: 220px; height: auto;">
       </div>
 
-      <h3 class="desc-label">Context</h3>
-      <p>
-        A book that traces my journey from childhood to becoming a senior art student in New York.
-        Through personal narratives, I reflect on how my family, upbringing and key life events
-        have shaped my creative identity, creating a self-portrait of the experiences that continue
-        to influence how I think, work and grow as an artist
-      </p>
-      <h3 class="desc-label">Challenge</h3>
-      <p>
-        The project began with 256 images that describe me. As I collected them,
-        they began to fall into four themes: memory, childhood, family, and art and design.
-        The challenge was curating and sequencing this large collection into a cohesive visual narrative.
-      </p>
-      <h3 class="desc-label">Scope</h3>
-      <p>Editorial Design</p>
-      <p>Image Curation & Sequencing</p>
+      <!-- Helsinki-Vantaa Airport -->
+      <div class="description" id="desc-proj4">
+        <h2>Helsinki-Vantaa Airport Rebranding</h2>
 
+        <h3 class="desc-label">Context</h3>
+        <p>
+          A rebrand of Helsinki-Vantaa Airport that moves away from conventional airport
+          design toward an identity rooted in Finland’s natural character
+        </p>
 
+        <h3 class="desc-label">Challenge</h3>
+        <p>
+          Airport branding typically relies on blue tones and modern serif fonts,
+          which makes airports feel interchangeable. The challenge was to create an
+          identity that feels distinctly Finnish and reflects the country’s nature-friendly character
+        </p>
 
+        <h3 class="desc-label">Scope</h3>
+        <p>Brand Identity</p>
+        <p>Signage/Icon Design</p>
+        <p>Motion Design</p>
 
+        <video autoplay muted loop playsinline class="project-video">
+          <source src="images/HEL/HEL-motion-assets.mp4" type="video/mp4">
+        </video>
+      </div>
 
-      <img src="images/256/copycat.png"
-           alt="From baby to Art Student book"
-           style="width: 220px; height: auto;">
+      <!-- MPAA Rating System -->
+      <div class="description" id="desc-proj6">
+        <h2>MPAA Rating System Redesign</h2>
+
+        <h3 class="desc-label">Context</h3>
+        <p>
+          A reimagined MPAA movie rating system that uses dinosaurs to represent
+          different audience guidance levels.
+        </p>
+
+        <h3 class="desc-label">Challenge</h3>
+        <p>
+          The existing letter ratings (G, PG, PG-13, R, NC-17) are abstract and especially
+          hard for children to understand. The challenge was to replace them with a clearer,
+          more explicit system of icons, built around the theme of dinosaurs.
+        </p>
+
+        <h3 class="desc-label">Scope</h3>
+        <p>Icon design</p>
+        <p>AI Direction</p>
+
+        <video autoplay muted loop playsinline class="project-video">
+          <source src="images/mpaa/screens.mp4" type="video/mp4">
+        </video>
+      </div>
+
     </div>
 
-    <div class="description" id="desc-proj4">
-      <h2>Helsinki-Vantaa Airport Rebranding</h2>
 
-      <h3 class="desc-label">Context</h3>
-      <p>
-        A rebrand of Helsinki-Vantaa Airport that moves away from conventional airport
-        design toward an identity rooted in Finland’s natural character
-      </p>
+    <!-- =======================================================
+         WORK / OFF-THE-CLOCK / ABOUT / PROJECT IMAGES
+    ======================================================== -->
+    <div class="column fourth">
 
-      <h3 class="desc-label">Challenge</h3>
-      <p>
-        Airport branding typically relies on blue tones and modern serif fonts,
-        which makes airports feel interchangeable. The challenge was to create an
-        identity that feels distinctly Finnish and reflects the country’s nature-friendly character
-      </p>
+      <!-- ---------- WORK PAGE ----------
+           To change a thumbnail, swap the img src.
+           data-project must match the project's id below. -->
+      <section id="thumbnails" class="thumbnail-grid" aria-label="Projects">
 
-      <h3 class="desc-label">Scope</h3>
-      <p>Brand Identity</p>
-      <p>Signage/Icon Design</p>
-      <p>Motion Design</p>
+        <!-- Left column: intro + contact (stays in place while scrolling) -->
+        <div class="work-left">
+          <p class="work-intro">
+            Yeonseo is a New York-based graphic designer specializing in branding and visual identity.
+            Through playful forms and human-centered storytelling, she creates meaningful,
+            approachable visual experiences.
+          </p>
+
+          <div class="work-contact">
+            <a class="contact-link" href="mailto:your-email@example.com">Email ↗</a>
+            <a class="contact-link"
+               href="https://www.linkedin.com/in/yeonseo-chae-738b27356"
+               target="_blank"
+               rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Projects, one per row -->
+        <div class="thumb-list">
+          <button class="thumb" data-project="proj4" type="button">
+            <span class="thumb-media">
+              <img src="images/HEL/welcomebanner2.jpg" alt="">
+            </span>
+            <span class="thumb-info">
+              <span class="thumb-title-group">
+                <span class="thumb-title">Helsinki Airport Rebranding</span>
+                <span class="thumb-year">Nov 2026</span>
+              </span>
+              <span class="thumb-categories">
+                <span>Brand Identity</span>
+                <span>Signage/Icon Design</span>
+                <span>Motion Design</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="thumb" data-project="proj6" type="button">
+            <span class="thumb-media">
+              <video autoplay muted loop playsinline preload="auto" poster="images/mpaa/mpaa-poster.png">
+                <source src="images/mpaa/mpaa-video-appl.mp4" type="video/mp4">
+              </video>
+            </span>
+            <span class="thumb-info">
+              <span class="thumb-title-group">
+                <span class="thumb-title">MPAA Rating System Redesign</span>
+                <span class="thumb-year">Oct 2025</span>
+              </span>
+              <span class="thumb-categories">
+                <span>Icon Design</span>
+                <span>AI Direction</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- This thumbnail has an image slider, so it's a <div> instead of a
+               <button> (a button can't contain the arrow buttons) -->
+          <div class="thumb" data-project="proj1" role="button" tabindex="0">
+            <div class="thumb-media thumb-slider">
+              <div class="slider-window">
+                <div class="slider-track">
+                  <img src="images/256/thumb1.png" alt="">
+                  <img src="images/256/256-1.png" alt="">
+                  <img src="images/256/256-3.png" alt="">
+                  <img src="images/256/256-6.png" alt="">
+                  <img src="images/256/256-7.png" alt="">
+                </div>
+              </div>
+              <div class="slider-controls">
+                <button class="slider-btn slider-prev" type="button" aria-label="Previous image">←</button>
+                <button class="slider-btn slider-next" type="button" aria-label="Next image">→</button>
+              </div>
+            </div>
+            <span class="thumb-info">
+              <span class="thumb-title-group">
+                <span class="thumb-title">From (baby) to Art Student</span>
+                <span class="thumb-year">Oct 2025</span>
+              </span>
+              <span class="thumb-categories">
+                <span>Editorial Design</span>
+                <span>Image Curation &amp; Sequencing</span>
+              </span>
+            </span>
+          </div>
+
+          <button class="thumb" data-project="proj9" type="button">
+            <span class="thumb-media">
+              <img src="images/AtoZ/AtoZ-1.jpg" alt="">
+            </span>
+            <span class="thumb-info">
+              <span class="thumb-title-group">
+                <span class="thumb-title">The A to Z Toolkit</span>
+                <span class="thumb-year">Mar 2026</span>
+              </span>
+              <span class="thumb-categories">
+                <span>Art Direction</span>
+                <span>Book Design</span>
+                <span>Film</span>
+                <span>AI Direction</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Journey to Space (hidden for now; remove the comment marks to show it)
+          <button class="thumb" data-project="proj8" type="button">
+            <span class="thumb-media">
+              <img src="images/sky map-mockup.jpg" alt="">
+            </span>
+            <span class="thumb-info">
+              <span class="thumb-title-group">
+                <span class="thumb-title">Journey to Space</span>
+                <span class="thumb-year">YEAR</span>
+              </span>
+              <span class="thumb-categories">
+                <span>CATEGORY</span>
+              </span>
+            </span>
+          </button>
+          -->
+        </div>        
+      </section>
 
 
-      <video autoplay muted loop playsinline class="project-video">
-        <source src="images/HEL/HEL-motion-assets.mp4" type="video/mp4">
-      </video>
-    </div>
+      <!-- ---------- OFF-THE-CLOCK PAGE ----------
+           Add one <img> line per image. data-title is the
+           title shown above the image in the pop-up. -->
+      <section id="play" class="play-page" aria-label="Off-the-Clock">
 
-    <div class="description" id="desc-proj6">
-      <h2>MPAA Rating System Redesign</h2>
+        <h2 class="play-heading">Illustrations</h2>
+        <div class="play-gallery">
+          <img src="images/365 illustrations/1.jpg" alt="World Cup" data-title="World Cup">
+          <img src="images/365 illustrations/2.jpg" alt="I lost my first tooth!" data-title="I lost my first tooth!">
+          <img src="images/365 illustrations/3.jpg" alt="A kettle and a cup" data-title="A kettle and a cup">
+          <img src="images/365 illustrations/4.jpg" alt="woom-mehhh" data-title="woom-mehhh">
+          <img src="images/365 illustrations/5.jpg" alt="Coconut" data-title="Coconut">
+          <img src="images/365 illustrations/6.jpg" alt="Bass Guitar" data-title="Bass Guitar">
+          <img src="images/365 illustrations/7.jpg" alt="Summer Must-haves" data-title="Summer Must-haves">
+          <img src="images/365 illustrations/8.jpg" alt="Galloping" data-title="Galloping">
+          <img src="images/365 illustrations/9.jpg" alt="A vase and an apricot" data-title="A vase and an apricot">
+          <img src="images/365 illustrations/10.jpg" alt="Pickleball" data-title="Pickleball">
+          <img src="images/365 illustrations/11.jpg" alt="Remote Control" data-title="Remote Control">
+          <img src="images/365 illustrations/12.jpg" alt="Apron" data-title="Apron">
+          <img src="images/365 illustrations/13.jpg" alt="Sunrise" data-title="Sunrise">
+        </div>
 
-      <h3 class="desc-label">Context</h3>
-      <p>
-        A reimagined MPAA movie rating system that uses dinosaurs to represent
-        different audience guidance levels.
-      </p>
+        <h2 class="play-heading">Prints/Risograph</h2>
+        <div class="play-gallery">
+          <img src="images/riso/AtoZ-Toolkit.gif" alt="The A to Z Toolkit Title Animation" data-title="The A to Z Toolkit Title Animation">
+          <img src="images/riso/easter card.jpg" alt="Happy Easter" data-title="Happy Easter">
+          <img src="images/riso/Untitled-1.gif" alt="Letter 'A' in Different Typefaces" data-title="Letter 'A' in Different Typefaces">
+          <img src="images/riso/2026 calendar.jpg" alt="2026 Calendar" data-title="2026 Calendar">
+          <img src="images/riso/parents day.png" alt="Parents' Day Card" data-title="Parents' Day Card">
+        </div>
 
-      <h3 class="desc-label">Challenge</h3>
-      <p>
-        The existing letter ratings (G, PG, PG-13, R, NC-17) are abstract and especially 
-        hard for children to understand. The challenge was to replace them with a clearer,
-        more explicit system of icons, built around the theme of dinosaurs.
-      </p>
+      </section>
 
-      <h3 class="desc-label">Scope</h3>
-      <p>Icon design</p>
-      <p>AI Direction</p>
+      <!-- ---------- ABOUT PAGE ----------
+           Three columns: bio | services + education | contact -->
+      <section id="about-landing" class="about-landing">
 
-      <video autoplay muted loop playsinline class="project-video">
-        <source src="images/mpaa/screens.mp4" type="video/mp4">
-      </video>
-    </div>
+        <!-- Column 1: bio (same width as the Work page intro) -->
+        <div class="landing-column landing-left">
+          <p class="landing-intro">
+            Yeonseo is a New York-based graphic designer specializing in
+            branding and visual identity. Through playful forms and human-centered
+            storytelling, she creates meaningful, approachable visual experiences.
+          </p>
+        </div>
 
-  </div>
+        <!-- Column 2: services and education -->
+        <div class="landing-column landing-middle">
 
-  <!-- THUMBNAILS / PROJECT IMAGES AND VIDEOS -->
-  <div class="column fourth">
+          <div class="landing-info">
+            <h2><span class="boxed-title">Services</span></h2>
+            <p>Branding &amp; Visual Identity</p>
+            <p>Art Direction</p>
+            <p>Graphic Design</p>
+            <p>Editorial Design</p>
+            <p>Illustrations</p>
+            <p>Video Editing</p>
+          </div>
 
-    <!-- THUMBNAIL GRID (landing screen)
-         To change a thumbnail, swap the img src.
-         data-project must match the project's id below. -->
-    <section id="thumbnails" class="thumbnail-grid" aria-label="Projects">
-      <!-- INTRO (shows above the thumbnails on the Work page) -->
-      <p class="work-intro">
-        Yeonseo is a New York-based graphic designer specializing in branding and visual identity.
-        Through playful forms and human-centered storytelling, she creates meaningful,
-        approachable visual experiences.
-      </p>
+          <div class="landing-info">
+            <h2><span class="boxed-title">Education</span></h2>
+            <p>Parsons School of Design</p>
+            <p>BFA Communication Design · 2026</p>
+          </div>
 
-      <button class="thumb" data-project="proj4" type="button">
-        <span class="thumb-media">
+        </div>
+
+        <!-- Column 3: contact -->
+        <div class="landing-column landing-right">
+          <div class="landing-contact">
+            <!-- TODO: replace with your real email address -->
+            <a class="contact-link" href="mailto:your-email@example.com">Email ↗</a>
+            <a class="contact-link"
+               href="https://www.linkedin.com/in/yeonseo-chae-738b27356"
+               target="_blank"
+               rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ---------- PROJECT TOP BAR (shown only while a project is open) ---------- -->
+      <div class="project-topbar">
+        <button id="back-to-thumbs" class="back-button" type="button">← All work</button>
+        <button id="to-top" class="to-top-button" type="button" aria-label="Back to top">
+          <svg viewBox="0 0 16 10" aria-hidden="true" focusable="false">
+            <polyline points="1.5,8.5 8,2 14.5,8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+
+      <!-- ---------- PROJ4: HELSINKI AIRPORT ---------- -->
+      <div class="project" id="proj4">
+        <div class="project-row two-col">
           <img src="images/HEL/logo with image1.jpg" alt="">
-        </span>
-        <span class="thumb-title">Helsinki Airport Rebranding <span class="thumb-year">2025</span></span>
-      </button>
+          <img src="images/HEL/logo with image2.jpg" alt="">
+        </div>
 
-      <button class="thumb" data-project="proj6" type="button">
-        <span class="thumb-media">
-          <video autoplay muted loop playsinline preload="auto" poster="images/mpaa/mpaa-poster.png">
-            <source src="images/mpaa/mpaa-video-appl.mp4" type="video/mp4">
-          </video>
-        </span>
-        <span class="thumb-title">MPAA Rating System Redesign <span class="thumb-year">2025</span></span>
-      </button>
+        <video autoplay muted loop playsinline class="project-video">
+          <source src="images/HEL/welcomeHEL-motion-finaldraft 2.mp4" type="video/mp4">
+        </video>
 
+        <p class="section-title">Logo &amp; Icons</p>
+        <p>
+          Inspired by Finland's natural landscape, the logo and icons feature soft,
+          flowing lines that echo the airport's organic interior design.
+        </p>
+        <img id="HELlogo" src="images/HEL/HELlogo.png" alt="Helsinki Airport logo">
+        <img id="HELsigns" src="images/HEL/signs.png" alt="Airport signage">
+        <img src="images/HEL/signages.png" alt="Signage applications">
+        <!-- <img src="images/HEL/colorshex.png" alt="Color system"> -->
 
+        <p class="section-title">Spatial Experience</p>
+        <p>
+          Translating the logo into physical environments,
+          the spatial design combines abstract patterns with diverse languages
+          to create a visual rhythm that captures the international spirit of the airport.
+        </p>
+        <img src="images/HEL/mockup2.jpg" alt="">
 
-      <!-- This thumbnail has an image slider, so it's a <div> instead of a
-           <button> (a button can't contain the arrow buttons) -->
-      <div class="thumb" data-project="proj1" role="button" tabindex="0">
-        <div class="thumb-media thumb-slider">
+        <div class="slider slider-full">
           <div class="slider-window">
             <div class="slider-track">
-              <img src="images/256/thumb1.png" alt="">
-              <img src="images/256/256-1.png" alt="">
-              <img src="images/256/256-3.png" alt="">
-              <img src="images/256/256-6.png" alt="">
-              <img src="images/256/256-7.png" alt="">
+              <img src="images/HEL/welcomebanner.jpg" alt="Welcome banner">
+              <img src="images/HEL/welcomebanner2.jpg" alt="Welcome banner variation">
             </div>
           </div>
           <div class="slider-controls">
@@ -212,278 +436,118 @@
             <button class="slider-btn slider-next" type="button" aria-label="Next image">→</button>
           </div>
         </div>
-        <span class="thumb-title">From (baby) to Art Student <span class="thumb-year">2025</span></span>
-      </div>
 
-      <button class="thumb" data-project="proj9" type="button">
-        <span class="thumb-media">
-          <img src="images/AtoZ/AtoZ-1.jpg" alt="">
-        </span>
-        <span class="thumb-title">The A to Z Toolkit <span class="thumb-year">2026</span> </span>
-      </button>
-      <!-- <button class="thumb" data-project="proj8" type="button">
-        <span class="thumb-media">
-          <img src="images/sky map-mockup.jpg" alt="">
-        </span>
-        <span class="thumb-title">JOURNEY TO SPACE</span>
-      </button> -->
+        <img src="images/HEL/sign mockup.jpg" alt="">
+        <img src="images/HEL/mockup-trio.jpg" alt="">
 
-    </section>
-
-    <!-- PLAY PAGE (creative, fun works)
-         Add pieces here using the same thumbnail format as Work:
-         <button class="thumb" data-project="play1" type="button">
-           <span class="thumb-media">
-             <img src="images/play/your-image.jpg" alt="">
-           </span>
-           <span class="thumb-title">Title</span>
-         </button>
-         Then add a matching <div class="project" id="play1"> with its
-         images below, and a <div class="description" id="desc-play1">
-         in the descriptions column. Delete the "coming soon" line
-         once you add your first piece. -->
-    <section id="play" class="play-page" aria-label="Play">
-          <h2 class="play-heading">Illustrations</h2>
-
-      <div class="play-gallery">
-        <img src="images/365 illustrations/1.jpg" alt="World Cup" data-title="World Cup">
-        <img src="images/365 illustrations/2.jpg" alt="I lost my first tooth!" data-title="I lost my first tooth!">
-        <img src="images/365 illustrations/3.jpg" alt="A kettle and a cup" data-title="A kettle and a cup">
-        <img src="images/365 illustrations/4.jpg" alt="woom-mehhh" data-title="woom-mehhh">
-        <img src="images/365 illustrations/5.jpg" alt="Coconut" data-title="Coconut">
-        <img src="images/365 illustrations/6.jpg" alt="Bass Guitar" data-title="Bass Guitar">
-        <img src="images/365 illustrations/7.jpg" alt="Summer Must-haves" data-title="Summer Must-haves">
-        <img src="images/365 illustrations/8.jpg" alt="Galloping" data-title="Galloping">
-        <img src="images/365 illustrations/9.jpg" alt="A vase and an apricot" data-title="A vase and an apricot">
-        <img src="images/365 illustrations/10.jpg" alt="Pickleball" data-title="Pickleball">
-        <img src="images/365 illustrations/11.jpg" alt="Remote Control" data-title="Remote Control">
-        <img src="images/365 illustrations/12.jpg" alt="Apron" data-title="Apron">
-        <img src="images/365 illustrations/13.jpg" alt="Sunrise" data-title="Sunrise">
-        <!-- add one line per image, in the order you want -->
-      </div>
-
-      <h2 class="play-heading">Prints/Risograph</h2>
-      <div class="play-gallery">
-        <img src="images/riso/AtoZ-Toolkit.gif" alt="The A to Z Toolkit Title Animation" data-title="The A to Z Toolkit Title Animation">
-        <img src="images/riso/easter card.jpg" alt="Happy Easter" data-title="Happy Easter">
-        <img src="images/riso/Untitled-1.gif" alt="Letter 'A' in Different Typefaces" data-title="Letter 'A' in Different Typefaces">
-        <img src="images/riso/2026 calendar.jpg" alt="2026 Calendar" data-title="2026 Calendar">
-        <img src="images/riso/parents day.png" alt="Parents' Day Card" data-title="Parents' Day Card"> 
-
-        <!-- add one line per risograph image -->
-      </div>
-    </section>
-
-    <!-- ABOUT PAGE -->
-    <section id="about-landing" class="about-landing">
-
-      <div class="landing-column landing-middle">
-
-        <p class="landing-intro">
-          Yeonseo is a New York-based graphic designer specializing in
-          branding and visual identity. Through playful forms and human-centered
-          storytelling, she creates meaningful, approachable visual experiences.
+        <p class="section-title">Digital Experience</p>
+        <p>
+          The app translates the physical identity into a digital companion,
+          utilizing clean typography and intuitive user flows to make every step of
+          the airport experience convenient and accessible.
         </p>
-
-        <div class="landing-info">
-          <h2><span class="boxed-title">Services</span></h2>
-          <p>Branding &amp; Visual Identity</p>
-          <p>Art Direction</p>
-          <p>Graphic Design</p>
-          <p>Editorial Design</p>
-          <p>Illustrations</p>
-          <p>Video Editing</p>
-        </div>
-
-        <div class="landing-info">
-          <h2><span class="boxed-title">Education</span></h2>
-          <p>Parsons School of Design</p>
-          <p>BFA Communication Design · 2026</p>
-        </div>
-
+        <img src="images/HEL/app icon.jpg" alt="App icon">
+        <img src="images/HEL/appstore.png" alt="">
+        <img src="images/HEL/app features.jpg" alt="App features">
+        <img src="images/HEL/logo with image3.jpg" alt="">
       </div>
 
-      <div class="landing-column landing-right">
-        <div class="landing-contact">
 
-          <!-- TODO: replace with your real email address -->
-          <a class="contact-link" href="mailto:your-email@example.com">
-            Email ↗
-          </a>
+      <!-- ---------- PROJ6: MPAA RATING ---------- -->
+      <div class="project" id="proj6">
+        <img src="images/mpaa/tvapplication.png" alt="">
 
-          <a class="contact-link"
-             href="https://www.linkedin.com/in/yeonseo-chae-738b27356"
-             target="_blank"
-             rel="noopener noreferrer">
-            LinkedIn ↗
-          </a>
+        <p class="section-title">Icon Design</p>
+        <p>
+          Built around a dinosaur theme, the ratings are ordered from the most
+          vulnerable to the most powerful creature of the prehistoric world:
+          an egg (G), Brachiosaurus (PG), Triceratops (PG-13), Pteranodon (R) and T. rex (NC-17).
+        </p>
+        <img src="images/mpaa/mpaa-layout.png" alt="MPAA rating layout">
+        <img src="images/mpaa/icons.png" alt="MPAA rating icons">
 
-        </div>
+        <p class="section-title">Visual Application</p>
+        <p>
+          AI-generated and animated film stills, each themed around dinosaurs,
+          show how the icons and rating system would appear in real-world applications
+        </p>
+        <video autoplay muted loop playsinline class="project-video">
+          <source src="images/mpaa/mpaa-video-appl.mp4" type="video/mp4">
+        </video>
+        <img src="images/mpaa/tvapplication2.png" alt="">
+        <img src="images/mpaa/screen-cards.jpg" alt="Rating screen example">
+        <img src="images/mpaa/movie-layout2.png" alt="Movie rating applications">
       </div>
 
-    </section>
 
-    <!-- BACK TO THUMBNAILS (shown only while a project is open) -->
-    <div class="project-topbar">
-      <button id="back-to-thumbs" class="back-button" type="button">← All work</button>
-      <button id="to-top" class="to-top-button" type="button" aria-label="Back to top">
-        <svg viewBox="0 0 16 10" aria-hidden="true" focusable="false">
-          <polyline points="1.5,8.5 8,2 14.5,8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- PROJ9: THE A TO Z TOOLKIT -->
-    <div class="project" id="proj9">
-      <img src="images/AtoZ/AtoZ-1.jpg" alt="A to Z Toolkit">
-      <img src="images/AtoZ/bookspread-blue.gif" alt="A to Z book spread">
-      <img src="images/AtoZ/AtoZ-2.jpg" alt="A to Z Toolkit spread">
-      <img src="images/AtoZ/AtoZ-5.jpg">
-      <img src="images/AtoZ/AtoZ-3.jpg" alt="A to Z Toolkit spread">
-      <img src="images/AtoZ/AtoZ-4.jpg" alt="A to Z Toolkit spread">
-      <img src="images/AtoZ/books4.png" alt="A to Z Toolkit books">
-
-      <video controls loop playsinline class="project-video">
-        <source src="images/AtoZ/AtoZ-Film.mp4" type="video/mp4">
-      </video>
-
-      <img src="images/AtoZ/props3.png" alt="A to Z Toolkit props">
-      <img src="images/AtoZ/props2.png" alt="A to Z Toolkit props">
-    </div>
-
-    <!-- PROJ1: FROM BABY TO ART STUDENT -->
-    <div class="project" id="proj1">
-    <div class="slider">
-        <div class="slider-window">
-           <div class="slider-track">
-           <img src="images/256/256-1.png" alt="">
-           <img src="images/256/256-2.png" alt="">
-           <img src="images/256/256-27.png">
-           <img src="images/256/256-28.png">
-           <img src="images/256/256-29.png">
-
-      <!-- add as many <img> lines as you want -->
-        </div>
-    </div>
-
-  <div class="slider-controls">
-    <button class="slider-btn slider-prev" type="button" aria-label="Previous image">←</button>
-    <span class="slider-count"></span>
-    <button class="slider-btn slider-next" type="button" aria-label="Next image">→</button>
-  </div>
-</div>
-      <img src="images/256/bookspread1.png">
-      <img src="images/256/bookspread5.png">
-      <img src="images/256/Untitled-1.gif" alt="From baby to Art Student">
-      <img src="images/256/book-physical.png">
-      <img src="images/256/bookspread3.png">
-      <img src="images/256/twandtoyw-version2.gif">
-      <img src="images/256/twtoys.png">
-      <img src="images/256/bookspread2.png">
-
-      <img src="images/256/single bs2.png">
-      <img src="images/256/bookspread4.png" alt="Book spread">
-    </div>
-
-    <!-- PROJ4: HELSINKI AIRPORT -->
-    <div class="project" id="proj4">
-      <div class="project-row two-col">
-        <img src="images/HEL/logo with image1.jpg" alt="">
-        <img src="images/HEL/logo with image2.jpg" alt="">
-      </div>
-      <video autoplay muted loop playsinline class="project-video">
-        <source src="images/HEL/welcomeHEL-motion-finaldraft 2.mp4" type="video/mp4">
-      </video>
-      <p class="section-title">Logo &amp; Icons</p>
-      <p>
-        Inspired by Finland's natural landscape, the logo and icons feature soft,
-        flowing lines that echo the airport's organic interior design.
-      </p>
-      <img id="HELlogo" src="images/HEL/HELlogo.png" alt="Helsinki Airport logo">
-      <img id="HELsigns" src="images/HEL/signs.png" alt="Airport signage">
-
-
-      <img src="images/HEL/signages.png" alt="Signage applications">
-
-      <!-- <img src="images/HEL/colorshex.png" alt="Color system"> -->
-      <p class="section-title">Spatial Experience</p>
-      <p>
-        Translating the logo into physical environments,
-        the spatial design combines abstract patterns with diverse languages
-        to create a visual rhythm that captures the international spirit of the airport.
-      </p>  
-      <img src="images/HEL/mockup2.jpg">
-      <div class="slider slider-full">
-        <div class="slider-window">
-          <div class="slider-track">
-            <img src="images/HEL/welcomebanner.jpg" alt="Welcome banner">
-            <img src="images/HEL/welcomebanner2.jpg" alt="Welcome banner variation">
+      <!-- ---------- PROJ1: FROM (BABY) TO ART STUDENT ---------- -->
+      <div class="project" id="proj1">
+        <div class="slider">
+          <div class="slider-window">
+            <div class="slider-track">
+              <img src="images/256/256-1.png" alt="">
+              <img src="images/256/256-2.png" alt="">
+              <img src="images/256/256-27.png" alt="">
+              <img src="images/256/256-28.png" alt="">
+              <img src="images/256/256-29.png" alt="">
+              <!-- add as many <img> lines as you want -->
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-btn slider-prev" type="button" aria-label="Previous image">←</button>
+            <button class="slider-btn slider-next" type="button" aria-label="Next image">→</button>
           </div>
         </div>
-        <div class="slider-controls">
-          <button class="slider-btn slider-prev" type="button" aria-label="Previous image">←</button>
-          <span class="slider-count"></span>
-          <button class="slider-btn slider-next" type="button" aria-label="Next image">→</button>
-        </div>
+
+        <img src="images/256/bookspread1.png" alt="">
+        <img src="images/256/bookspread5.png" alt="">
+        <img src="images/256/Untitled-1.gif" alt="From baby to Art Student">
+        <img src="images/256/book-physical.png" alt="">
+        <img src="images/256/bookspread3.png" alt="">
+        <img src="images/256/twandtoyw-version2.gif" alt="">
+        <img src="images/256/twtoys.png" alt="">
+        <img src="images/256/bookspread2.png" alt="">
+        <img src="images/256/single bs2.png" alt="">
+        <img src="images/256/bookspread4.png" alt="Book spread">
       </div>
-      <img src="images/HEL/sign mockup.jpg">
-      <img src="images/HEL/mockup-trio.jpg">
 
-      <p class="section-title">Digital Experience</p>
-      <p>
-        The app translates the physical identity into a digital companion,
-        utilizing clean typography and intuitive user flows to make every step of
-        the airport experience convenient and accessible.</p>
-      <img src="images/HEL/app icon.jpg" alt="App icon">
-      <img src="images/HEL/appstore.png">
-      <img src="images/HEL/app features.jpg" alt="App features">
-      <img src="images/HEL/logo with image3.jpg">
+
+      <!-- ---------- PROJ9: THE A TO Z TOOLKIT ---------- -->
+      <div class="project" id="proj9">
+        <img src="images/AtoZ/AtoZ-1.jpg" alt="A to Z Toolkit">
+        <img src="images/AtoZ/bookspread-blue.gif" alt="A to Z book spread">
+        <img src="images/AtoZ/AtoZ-2.jpg" alt="A to Z Toolkit spread">
+        <img src="images/AtoZ/AtoZ-5.jpg" alt="">
+        <img src="images/AtoZ/AtoZ-3.jpg" alt="A to Z Toolkit spread">
+        <img src="images/AtoZ/AtoZ-4.jpg" alt="A to Z Toolkit spread">
+        <img src="images/AtoZ/books4.png" alt="A to Z Toolkit books">
+
+        <video controls loop playsinline class="project-video">
+          <source src="images/AtoZ/AtoZ-Film.mp4" type="video/mp4">
+        </video>
+
+        <img src="images/AtoZ/props3.png" alt="A to Z Toolkit props">
+        <img src="images/AtoZ/props2.png" alt="A to Z Toolkit props">
+      </div>
+
+
+      <!-- ---------- PROJ8: JOURNEY TO SPACE (no thumbnail right now) ---------- -->
+      <div class="project" id="proj8">
+        <img src="images/sky map-mockup.jpg" alt="Journey to Space map">
+        <img src="images/skymap-detail1.png" alt="Space map detail">
+        <img src="images/skymap-detail2.png" alt="Space map detail">
+        <img src="images/sky-map-1.jpg" alt="Journey to Space visualization">
+      </div>
+
+
+      <!-- ---------- PROJ5: EXTRA VIDEO (not linked from any thumbnail) ---------- -->
+      <div class="project" id="proj5">
+        <video class="project-video2" autoplay muted loop playsinline preload="auto">
+          <source src="images/YeonseoChae-project3-dynamic-[042924] (edited).mp4" type="video/mp4">
+        </video>
+      </div>
+
     </div>
-
-    <!-- PROJ8: JOURNEY TO SPACE -->
-    <div class="project" id="proj8">
-      <img src="images/sky map-mockup.jpg" alt="Journey to Space map">
-      <img src="images/skymap-detail1.png" alt="Space map detail">
-      <img src="images/skymap-detail2.png" alt="Space map detail">
-      <img src="images/sky-map-1.jpg" alt="Journey to Space visualization">
-    </div>
-
-    <!-- PROJ5: EXTRA VIDEO PROJECT (not in the menu) -->
-    <div class="project" id="proj5">
-      <video class="project-video2" autoplay muted loop playsinline preload="auto">
-        <source src="images/YeonseoChae-project3-dynamic-[042924] (edited).mp4" type="video/mp4">
-      </video>
-    </div>
-
-    <!-- PROJ6: MPAA RATING -->
-    <div class="project" id="proj6">
-      <img src="images/mpaa/tvapplication.png">
-      
-      <p class="section-title">Icon Design</p>
-      <p>
-        Built around a dinosaur theme, the ratings are ordered from the most
-        vulnerable to the most powerful creature of the prehistoric world:
-        an egg (G), Brachiosaurus (PG), Triceratops (PG-13), Pteranodon (R) and T. rex (NC-17).
-      </p>
-
-      <img src="images/mpaa/mpaa-layout.png" alt="MPAA rating layout">
-      <img src="images/mpaa/icons.png" alt="MPAA rating icons">
-      
-      <p class="section-title">Visual Application</p>
-      <p>
-        AI-generated and animated film stills, each themed around dinosaurs,
-        show how the icons and rating system would appear in real-world applications
-      </p>
-
-      <video autoplay muted loop playsinline class="project-video">
-        <source src="images/mpaa/mpaa-video-appl.mp4" type="video/mp4">
-      </video>
-            <img src="images/mpaa/tvapplication2.png">
-      <img src="images/mpaa/screen-cards.jpg" alt="Rating screen example">
-      <img src="images/mpaa/movie-layout2.png" alt="Movie rating applications">
-    </div>
-
-  </div>
 
   </main>
 
